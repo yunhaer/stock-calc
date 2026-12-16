@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주식 물타기 계산기 · 평균단가·목표가·미국주식 양도소득세 계산기</title>
+<meta name="description" content="물타기(불타기) 평균단가, 목표 수익률·본전 매도가, 미국주식 양도소득세(22%)를 한 화면에서 계산합니다. 회차별 추가 매수 시뮬레이션, 원·달러 환율 지원, 회원가입 없이 무료로 사용하는 주식 계산기입니다.">
+<meta name="keywords" content="물타기 계산기,평균단가 계산기,주식 평단가 계산,불타기 계산,목표 수익률 계산,본전가 계산,미국주식 양도소득세,해외주식 양도세 22%,양도소득세 계산기,주식 계산기">
+<meta name="author" content="주식 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.github.io/stock-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M14 42l12-12 8 8 16-16' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="주식 계산기">
+<meta property="og:title" content="주식 물타기 계산기 · 평균단가·목표가·양도소득세">
+<meta property="og:description" content="물타기 평단가, 목표 수익률·본전가, 미국주식 양도소득세 22%를 한 번에. 회차별 매수 시뮬레이션과 원·달러 환율까지 지원하는 무료 계산기.">
+<meta property="og:image" content="https://yunhaer.github.io/stock-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.github.io/stock-calc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주식 물타기 계산기 · 평균단가·목표가·양도소득세">
+<meta name="twitter:description" content="물타기 평단가, 목표 수익률·본전가, 미국주식 양도소득세까지 한 번에 계산하는 무료 웹 계산기.">
+<meta name="twitter:image" content="https://yunhaer.github.io/stock-calc/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주식 물타기 · 목표가 · 양도소득세 계산기",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "물타기·불타기 평균단가 계산, 목표 수익률과 본전 매도가 계산, 미국주식 양도소득세(22%) 계산을 한 화면에서 제공하는 무료 주식 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "물타기·불타기 평균단가 계산",
+        "회차별 추가 매수 시뮬레이션",
+        "목표 평단가 역산",
+        "목표 수익률·본전 매도가 계산",
+        "미국주식 양도소득세 계산(기본공제 250만원, 지방소득세 포함 22%)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "물타기 평균단가는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "새 평균단가 = (기존 보유수량 × 기존 평균단가 + 추가 매수수량 × 추가 매수단가) ÷ (기존 보유수량 + 추가 매수수량)입니다. 즉 총 매입금액을 총 보유수량으로 나눈 값이며, 여러 번 추가 매수했다면 모든 매입금액과 수량을 합산해 같은 방식으로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "미국주식 양도소득세 22%는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해외주식 매매차익은 연간 실현손익에서 기본공제 250만 원을 뺀 금액에 양도소득세 20%와 그 10%인 지방소득세 2%를 합쳐 22%를 적용합니다. 과세표준이 3억 원을 넘는 초과분에는 25%가 적용되어 지방소득세를 포함 27.5%가 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "해외주식 손실은 다른 소득과 통산되거나 이월되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해외주식의 손실은 같은 해의 해외주식 이익과만 통산할 수 있고, 국내주식 매매차익이나 근로소득 등과는 통산되지 않습니다. 또한 손실을 다음 해로 넘기는 이월공제도 인정되지 않으므로, 결손이 발생한 해에는 세금이 0원이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "본전 매도가는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수수료와 세금을 무시하면 본전가는 평균단가와 같습니다. 매도 수수료율이 f%라면 본전 매도가 = 평균단가 ÷ (1 − f/100)로 계산합니다. 예를 들어 평균단가 1만 원, 수수료율 0.25%라면 본전 매도가는 약 10,025원입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f4f6fb;
+    --bg-grad-1:#e8efff;
+    --bg-grad-2:#f7f9fd;
+    --card:#ffffff;
+    --card-soft:#f8fafc;
+    --text:#0f172a;
+    --text-soft:#334155;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --border-strong:#cbd5e1;
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --primary-soft:#eaf1ff;
+    --up:#dc2626;
+    --down:#2563eb;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 12px 28px -12px rgba(15,23,42,.18);
+    --radius:18px;
+    --field:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080e1a;
+      --bg-grad-1:#0e1a30;
+      --bg-grad-2:#080e1a;
+      --card:#111b2e;
+      --card-soft:#0d1626;
+      --text:#e8eefb;
+      --text-soft:#c8d4e8;
+      --muted:#94a7c4;
+      --border:#233149;
+      --border-strong:#33455f;
+      --primary:#60a5fa;
+      --primary-dark:#3b82f6;
+      --primary-soft:#152540;
+      --up:#f87171;
+      --down:#60a5fa;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7);
+      --field:#0c1524;
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 520px at 50% -260px, var(--bg-grad-1) 0%, transparent 70%),
+      linear-gradient(180deg, var(--bg-grad-2), var(--bg) 320px);
+    color:var(--text);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--primary); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .wrap{ width:100%; max-width:1080px; margin:0 auto; padding:0 16px; }
+
+  /* ── 헤더 ── */
+  .site-header{
+    position:sticky; top:0; z-index:30;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:58px; }
+  .brand{ display:flex; align-items:center; gap:8px; font-weight:800; color:var(--text); font-size:1.02rem; letter-spacing:-.02em; }
+  .brand:hover{ text-decoration:none; }
+  .brand .mark{
+    width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(140deg,var(--primary),var(--primary-dark)); color:#fff; font-size:15px;
+  }
+  .header-note{ font-size:.8rem; color:var(--muted); white-space:nowrap; }
+  @media (max-width:520px){ .header-note{ display:none; } }
+
+  /* ── 히어로 ── */
+  .hero{ padding:34px 0 10px; text-align:center; }
+  .hero h1{
+    margin:0 0 10px; font-size:clamp(1.45rem, 4.6vw, 2.15rem); line-height:1.32;
+    letter-spacing:-.035em; font-weight:800;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(95deg,var(--primary),#7c3aed);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{ margin:0 auto; max-width:640px; color:var(--muted); font-size:.95rem; }
+  .badges{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:14px; list-style:none; padding:0; }
+  .badges li{
+    font-size:.76rem; font-weight:600; color:var(--text-soft);
+    background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 10px;
+  }
+
+  /* ── 광고 자리 ── */
+  .ad-slot{
+    margin:20px 0; min-height:96px; display:flex; flex-direction:column; gap:2px;
+    align-items:center; justify-content:center; text-align:center;
+    border:1px dashed var(--border-strong); border-radius:14px;
+    background:var(--card-soft); color:var(--muted);
+  }
+  .ad-slot span{ font-size:.82rem; font-weight:700; opacity:.75; }
+  .ad-slot small{ font-size:.7rem; opacity:.6; }
+  .ad-slot--inline{ min-height:250px; }
+  @media (max-width:640px){ .ad-slot--inline{ min-height:200px; } }
+
+  /* ── 탭 ── */
+  .tabs{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:6px; box-shadow:var(--shadow); margin:22px 0 18px;
+  }
+  .tabs button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:.9rem;
+    color:var(--muted); background:transparent; border-radius:11px; padding:11px 6px;
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+    display:flex; flex-direction:column; align-items:center; gap:2px; line-height:1.25;
+    letter-spacing:-.02em;
+  }
+  .tabs button small{ font-size:.7rem; font-weight:500; opacity:.75; }
+  .tabs button:hover{ color:var(--text); background:var(--card-soft); }
+  .tabs button[aria-selected="true"]{
+    color:#fff; background:linear-gradient(140deg,var(--primary),var(--primary-dark));
+    box-shadow:0 8px 20px -10px var(--primary);
+  }
+  .tabs button[aria-selected="true"] small{ opacity:.9; }
+
+  /* ── 카드 & 레이아웃 ── */
+  .panel{ display:none; }
+  .panel.is-active{ display:block; animation:fade .22s ease both; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .calc{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:16px; align-items:start; }
+  @media (max-width:880px){ .calc{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow);
+  }
+  .card--result{ position:sticky; top:72px; }
+  @media (max-width:880px){ .card--result{ position:static; } }
+  .card h2{ margin:0 0 4px; font-size:1.02rem; letter-spacing:-.03em; font-weight:800; }
+  .card h2 .num{
+    display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px;
+    background:var(--primary-soft); color:var(--primary); font-size:.76rem; margin-right:7px;
+    vertical-align:2px;
+  }
+  .card .sub{ margin:0 0 16px; font-size:.82rem; color:var(--muted); }
+
+  /* ── 입력 필드 ── */
+  .fields{ display:grid; gap:12px; }
+  .fields--2{ grid-template-columns:1fr 1fr; }
+  @media (max-width:520px){ .fields--2{ grid-template-columns:1fr; } }
+  .field{ display:block; }
+  .field > .field-label{
+    display:flex; align-items:center; gap:5px; margin-bottom:6px;
+    font-size:.82rem; font-weight:700; color:var(--text-soft);
+  }
+  .field .hint{ font-size:.72rem; font-weight:500; color:var(--muted); }
+  .input-wrap{ position:relative; display:flex; align-items:center; }
+  .input-wrap input{
+    width:100%; font:inherit; font-weight:700; font-size:1rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px;
+    padding:12px 40px 12px 13px; transition:border-color .15s ease, box-shadow .15s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .input-wrap input:hover{ border-color:var(--border-strong); }
+  .input-wrap input:focus{
+    outline:none; border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.16);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  .input-wrap .unit{
+    position:absolute; right:13px; font-size:.82rem; font-weight:700; color:var(--muted);
+    pointer-events:none;
+  }
+  .input-wrap input:disabled{ background:var(--card-soft); color:var(--muted); }
+  select{
+    width:100%; font:inherit; font-weight:700; font-size:.95rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px; padding:12px 13px;
+    appearance:none; cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  }
+  select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+
+  /* ── 세그먼트 ── */
+  .segment{ display:inline-flex; background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:3px; gap:3px; }
+  .segment button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-size:.8rem; font-weight:700;
+    color:var(--muted); background:transparent; padding:7px 12px; border-radius:8px; white-space:nowrap;
+  }
+  .segment button[aria-pressed="true"]{ background:var(--card); color:var(--primary); box-shadow:0 1px 3px rgba(15,23,42,.14); }
+  @media (prefers-color-scheme: dark){ .segment button[aria-pressed="true"]{ background:var(--primary-soft); } }
+  .seg-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; margin-bottom:14px; }
+  .seg-row .seg-label{ font-size:.8rem; font-weight:700; color:var(--muted); }
+
+  /* ── 회차 입력 행 ── */
+  .lots{ display:grid; gap:10px; }
+  .lot{
+    display:grid; grid-template-columns:auto 1fr 1fr auto; gap:8px; align-items:end;
+    background:var(--card-soft); border:1px solid var(--border); border-radius:13px; padding:10px;
+  }
+  .lot-title{
+    font-size:.72rem; font-weight:800; color:var(--primary); background:var(--primary-soft);
+    border-radius:8px; padding:6px 8px; margin-bottom:2px; white-space:nowrap;
+  }
+  .lot .field > .field-label{ font-size:.74rem; margin-bottom:4px; font-weight:600; color:var(--muted); }
+  .lot .input-wrap input{ padding:9px 34px 9px 11px; font-size:.92rem; }
+  .lot .input-wrap .unit{ font-size:.74rem; right:10px; }
+  .lot-del{
+    appearance:none; border:1px solid var(--border); background:var(--card); color:var(--muted);
+    width:34px; height:34px; border-radius:10px; cursor:pointer; font-size:.95rem; line-height:1;
+    display:grid; place-items:center; margin-bottom:1px;
+  }
+  .lot-del:hover{ color:var(--up); border-color:color-mix(in srgb,var(--up) 45%, var(--border)); }
+  .lot-hint{ grid-column:1 / -1; font-size:.74rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  @media (max-width:520px){
+    .lot{ grid-template-columns:1fr 1fr; }
+    .lot-title{ grid-column:1 / -1; justify-self:start; }
+    .lot-del{ grid-column:2; justify-self:end; }
+  }
+
+  .btn{
+    appearance:none; cursor:pointer; font:inherit; font-weight:700; font-size:.86rem;
+    border-radius:11px; padding:11px 15px; border:1.5px solid var(--border);
+    background:var(--card); color:var(--text-soft); transition:all .15s ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn:hover{ border-color:var(--border-strong); background:var(--card-soft); color:var(--text); }
+  .btn--dashed{ border-style:dashed; width:100%; margin-top:10px; color:var(--primary); border-color:var(--primary); border-color:color-mix(in srgb,var(--primary) 38%, var(--border)); }
+  .btn--primary{ background:linear-gradient(140deg,var(--primary),var(--primary-dark)); border-color:transparent; color:#fff; }
+  .btn--primary:hover{ filter:brightness(1.06); color:#fff; }
+  .btn-row{ display:flex; gap:8px; margin-top:14px; }
+  .btn-row .btn{ flex:1; }
+
+  /* ── 결과 ── */
+  .big{
+    background:linear-gradient(150deg, var(--primary-soft), var(--card) 62%);
+    background:linear-gradient(150deg, color-mix(in srgb,var(--primary) 12%, var(--card)), var(--card) 62%);
+    border:1px solid var(--border);
+    border:1px solid color-mix(in srgb,var(--primary) 22%, var(--border));
+    border-radius:15px; padding:16px 16px 14px; margin-bottom:14px;
+  }
+  .big .big-label{ display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:2px; }
+  .big strong{ display:block; font-size:clamp(1.6rem,6vw,2.1rem); font-weight:800; letter-spacing:-.04em; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .big .chip{
+    display:inline-block; margin-top:8px; font-size:.78rem; font-weight:800; border-radius:999px; padding:3px 10px;
+    background:var(--card); border:1px solid var(--border); color:var(--muted); font-variant-numeric:tabular-nums;
+  }
+  .rows{ display:grid; }
+  .row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    padding:9px 0; border-bottom:1px dashed var(--border); font-size:.88rem;
+  }
+  .row:last-child{ border-bottom:0; }
+  .row dt, .row .k{ color:var(--muted); font-weight:600; }
+  .row dd, .row .v{ margin:0; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; letter-spacing:-.01em; }
+  .row--hl{ background:var(--primary-soft); margin:6px -10px; padding:11px 10px; border-radius:10px; border-bottom:0; }
+  .row--hl .k{ color:var(--primary); font-weight:800; }
+  .up{ color:var(--up) !important; }
+  .down{ color:var(--down) !important; }
+  .zero{ color:var(--muted) !important; }
+  .note{
+    margin-top:12px; font-size:.76rem; color:var(--muted);
+    background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:10px 12px;
+  }
+  .note strong{ color:var(--text-soft); }
+  .note.warn{ border-color:var(--up); border-color:color-mix(in srgb,var(--up) 30%, var(--border)); }
+
+  /* ── 결과 표 ── */
+  .table-wrap{ margin-top:14px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; }
+  table{ width:100%; border-collapse:collapse; font-size:.8rem; font-variant-numeric:tabular-nums; }
+  caption{ caption-side:top; text-align:left; font-size:.76rem; font-weight:700; color:var(--muted); padding:8px 10px; background:var(--card-soft); border-bottom:1px solid var(--border); }
+  th, td{ padding:8px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--border); }
+  th{ font-size:.72rem; color:var(--muted); font-weight:700; background:var(--card-soft); }
+  th:first-child, td:first-child{ text-align:left; }
+  tr:last-child td{ border-bottom:0; }
+  tr.is-total td{ font-weight:800; background:var(--primary-soft); background:color-mix(in srgb,var(--primary) 6%, transparent); }
+
+  /* ── 안내/FAQ ── */
+  .prose{ margin-top:16px; }
+  .prose h2{ font-size:1.05rem; margin:0 0 10px; letter-spacing:-.03em; }
+  .prose h3{ font-size:.92rem; margin:18px 0 6px; }
+  .prose p, .prose li{ font-size:.87rem; color:var(--text-soft); }
+  .prose ol, .prose ul{ padding-left:20px; margin:8px 0; }
+  .prose li{ margin:4px 0; }
+  .formula{
+    display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:10px; padding:11px 13px; margin:8px 0; color:var(--text-soft);
+    overflow-x:auto; white-space:nowrap;
+  }
+  details{
+    border:1px solid var(--border); border-radius:12px; padding:0; margin:8px 0;
+    background:var(--card-soft); overflow:hidden;
+  }
+  details summary{
+    cursor:pointer; padding:12px 14px; font-size:.87rem; font-weight:700; color:var(--text);
+    list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::after{ content:"+"; font-weight:800; color:var(--primary); font-size:1rem; }
+  details[open] summary::after{ content:"−"; }
+  details .body{ padding:0 14px 13px; font-size:.84rem; color:var(--text-soft); }
+  details .body p{ margin:0 0 8px; }
+
+  /* ── 푸터 ── */
+  .site-footer{
+    margin-top:28px; padding:22px 0 34px; border-top:1px solid var(--border);
+    color:var(--muted); font-size:.78rem;
+  }
+  .site-footer .disclaimer{
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:13px 15px; margin-bottom:12px; line-height:1.65;
+  }
+  .site-footer .disclaimer strong{ color:var(--text-soft); }
+  .site-footer .meta{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  .skip{ position:absolute; left:-9999px; }
+  .skip:focus{ left:8px; top:8px; background:var(--card); padding:8px 12px; border-radius:8px; z-index:99; }
+  :focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+  @media print{ .tabs,.ad-slot,.btn{ display:none !important; } .panel{ display:block !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">📈</span>주식 계산기</a>
+    <span class="header-note">무료 · 회원가입 없음 · 설치 없음</span>
+  </div>
+</header>
+
+<main class="wrap" id="calc">
+  <section class="hero">
+    <h1>물타기 평단가부터 <span class="accent">미국주식 양도세</span>까지<br>한 번에 계산</h1>
+    <p>보유 수량과 평균단가만 넣으면 새 평균단가·손익률이 바로 나옵니다. 목표 수익률, 본전 매도가, 연말 양도소득세까지 이어서 확인하세요.</p>
+    <ul class="badges">
+      <li>✅ 회차별 매수 시뮬레이션</li>
+      <li>✅ 원 · 달러 환율 지원</li>
+      <li>✅ 모바일 최적화</li>
+      <li>✅ 서버 전송 없음</li>
+    </ul>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true">
+    <span>광고 영역</span>
+    <small>Google AdSense 광고가 표시됩니다</small>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="계산기 종류">
+    <button role="tab" id="tab-avg" aria-controls="panel-avg" aria-selected="true" data-tab="avg">
+      물타기 · 불타기<small>평균단가 계산</small>
+    </button>
+    <button role="tab" id="tab-target" aria-controls="panel-target" aria-selected="false" data-tab="target">
+      목표가 · 본전<small>수익률 계산</small>
+    </button>
+    <button role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" data-tab="tax">
+      양도소득세<small>미국주식 22%</small>
+    </button>
+  </div>
+
+  <!-- ══════════ 1. 물타기 / 불타기 ══════════ -->
+  <section class="panel is-active" id="panel-avg" role="tabpanel" aria-labelledby="tab-avg" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <div class="seg-row">
+          <div>
+            <h2><span class="num">1</span>보유 종목 입력</h2>
+            <p class="sub">현재 보유분과 추가 매수 계획을 넣어 주세요.</p>
+          </div>
+          <div class="segment" role="group" aria-label="통화 선택">
+            <button type="button" data-cur="krw" aria-pressed="true">원</button>
+            <button type="button" data-cur="usd" aria-pressed="false">달러 $</button>
+          </div>
+        </div>
+
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">현재 보유 수량</span>
+            <span class="input-wrap"><input id="in-shares" data-num inputmode="decimal" value="100" autocomplete="off"><span class="unit" data-unit="share">주</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">현재 평균단가</span>
+            <span class="input-wrap"><input id="in-avg" data-num inputmode="decimal" value="10000" autocomplete="off"><span class="unit" data-cur-unit>원</span></span>
+          </label>
+        </div>
+
+        <h3 style="font-size:.88rem;margin:20px 0 8px;letter-spacing:-.02em;">추가 매수 (여러 차수 가능)</h3>
+        <div class="seg-row" style="margin-bottom:10px;">
+          <span class="seg-label">입력 방식</span>
+          <div class="segment" role="group" aria-label="추가 매수 입력 방식">
+            <button type="button" data-lotmode="qty" aria-pressed="true">수량으로</button>
+            <button type="button" data-lotmode="amount" aria-pressed="false">금액으로</button>
+          </div>
+        </div>
+
+        <div class="lots" id="lots"></div>
+        <button type="button" class="btn btn--dashed" id="add-lot">＋ 매수 차수 추가</button>
+
+        <div class="fields" style="margin-top:16px;">
+          <label class="field">
+            <span class="field-label">현재가 <span class="hint">선택 · 입력하면 평가손익과 수익률까지 계산</span></span>
+            <span class="input-wrap"><input id="in-current" data-num inputmode="decimal" value="9500" autocomplete="off"><span class="unit" data-cur-unit>원</span></span>
+          </label>
+        </div>
+
+        <details style="margin-top:16px;">
+          <summary>고급 · 목표 평단가까지 필요한 추가 매수</summary>
+          <div class="body">
+            <div class="fields fields--2">
+              <label class="field">
+                <span class="field-label">목표 평단가</span>
+                <span class="input-wrap"><input id="in-tavg" data-num inputmode="decimal" placeholder="예: 9000" autocomplete="off"><span class="unit" data-cur-unit>원</span></span>
+              </label>
+              <label class="field">
+                <span class="field-label">추가 매수 단가</span>
+                <span class="input-wrap"><input id="in-tprice" data-num inputmode="decimal" placeholder="예: 8000" autocomplete="off"><span class="unit" data-cur-unit>원</span></span>
+              </label>
+            </div>
+            <p class="note" id="out-tavg" style="margin-top:12px;">목표 평단가와 매수 단가를 입력하면 필요한 수량을 계산합니다.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="card card--result">
+        <h2>계산 결과</h2>
+        <p class="sub">추가 매수를 반영한 최종 수치입니다.</p>
+
+        <div class="big">
+          <span class="big-label">새로운 평균단가</span>
+          <strong id="out-avg">—</strong>
+          <span class="chip" id="out-avg-delta">—</span>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><span class="k">총 보유 수량</span><span class="v" id="out-shares">—</span></div>
+          <div class="row"><span class="k">총 투자금 (매입금액)</span><span class="v" id="out-cost">—</span></div>
+          <div class="row"><span class="k">이번 추가 투자금</span><span class="v" id="out-added">—</span></div>
+          <div class="row"><span class="k">평가금액 (현재가 기준)</span><span class="v" id="out-eval">—</span></div>
+          <div class="row row--hl"><span class="k">평가손익</span><span class="v" id="out-pnl">—</span></div>
+          <div class="row"><span class="k">수익률</span><span class="v" id="out-pnlpct">—</span></div>
+          <div class="row"><span class="k">현재가 → 새 평단가</span><span class="v" id="out-gap">—</span></div>
+        </dl>
+
+        <div class="table-wrap">
+          <table>
+            <caption>회차별 누적 평단가</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">단가</th><th scope="col">수량</th><th scope="col">누적 평단</th></tr>
+            </thead>
+            <tbody id="out-rounds"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="copy-avg">결과 복사</button>
+          <button type="button" class="btn" id="reset-avg">초기화</button>
+        </div>
+        <p class="note">수수료·세금은 반영하지 않은 단순 평균단가입니다. 실제 매입 단가는 증권사 수수료만큼 조금 높아질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 목표가 / 본전 ══════════ -->
+  <section class="panel" id="panel-target" role="tabpanel" aria-labelledby="tab-target" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">2</span>목표 수익률 · 본전 계산</h2>
+        <p class="sub">“얼마에 팔면 몇 %인가”를 바로 확인하세요.</p>
+
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">평균단가</span>
+            <span class="input-wrap"><input id="t-avg" data-num inputmode="decimal" value="10000" autocomplete="off"><span class="unit" data-cur-unit>원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">보유 수량</span>
+            <span class="input-wrap"><input id="t-shares" data-num inputmode="decimal" value="100" autocomplete="off"><span class="unit" data-unit="share">주</span></span>
+          </label>
+        </div>
+
+        <div class="btn-row" style="margin:10px 0 16px;">
+          <button type="button" class="btn" id="from-avg">← 1번 계산기 결과 가져오기</button>
+        </div>
+
+        <div class="seg-row">
+          <span class="seg-label">입력 기준</span>
+          <div class="segment" role="group" aria-label="목표 입력 기준">
+            <button type="button" data-tmode="pct" aria-pressed="true">목표 수익률 %</button>
+            <button type="button" data-tmode="price" aria-pressed="false">목표 매도가</button>
+          </div>
+        </div>
+
+        <div class="fields fields--2">
+          <label class="field" id="wrap-t-pct">
+            <span class="field-label">목표 수익률</span>
+            <span class="input-wrap"><input id="t-pct" data-num inputmode="decimal" value="10" autocomplete="off"><span class="unit">%</span></span>
+          </label>
+          <label class="field" id="wrap-t-price" hidden>
+            <span class="field-label">목표 매도가</span>
+            <span class="input-wrap"><input id="t-price" data-num inputmode="decimal" value="11000" autocomplete="off"><span class="unit" data-cur-unit>원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">현재가 <span class="hint">선택</span></span>
+            <span class="input-wrap"><input id="t-current" data-num inputmode="decimal" placeholder="예: 9500" autocomplete="off"><span class="unit" data-cur-unit>원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">매도 수수료·제세금 <span class="hint">%</span></span>
+            <span class="input-wrap"><input id="t-fee" data-num inputmode="decimal" value="0.25" autocomplete="off"><span class="unit">%</span></span>
+          </label>
+        </div>
+        <p class="note">수수료율은 매도금액 기준으로 차감됩니다. 국내주식은 0.03~0.2%, 미국주식은 증권사 수수료와 SEC·거래소 수수료를 합쳐 0.25% 내외가 일반적입니다.</p>
+      </div>
+
+      <div class="card card--result">
+        <h2>계산 결과</h2>
+        <p class="sub">수수료 반영 후 실수령 기준입니다.</p>
+
+        <div class="big">
+          <span class="big-label" id="out2-price-label">목표 매도가</span>
+          <strong id="out2-price">—</strong>
+          <span class="chip" id="out2-return">—</span>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><span class="k">총 매도금액</span><span class="v" id="out2-gross">—</span></div>
+          <div class="row"><span class="k">매도 수수료·제세금</span><span class="v" id="out2-fee">—</span></div>
+          <div class="row"><span class="k">세전 실수령액</span><span class="v" id="out2-net">—</span></div>
+          <div class="row"><span class="k">투자 원금</span><span class="v" id="out2-cost">—</span></div>
+          <div class="row row--hl"><span class="k">세전 수익금</span><span class="v" id="out2-profit">—</span></div>
+          <div class="row"><span class="k">현재가 → 목표가</span><span class="v" id="out2-rise">—</span></div>
+          <div class="row"><span class="k">본전 매도가 (수수료 포함)</span><span class="v" id="out2-breakeven">—</span></div>
+        </dl>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="copy-target">결과 복사</button>
+          <button type="button" class="btn" id="reset-target">초기화</button>
+        </div>
+        <p class="note">여기까지는 <strong>세전</strong> 금액입니다. 미국주식은 연말에 양도소득세가 추가로 부과되므로 3번 탭에서 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 양도소득세 ══════════ -->
+  <section class="panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">3</span>미국주식 양도소득세</h2>
+        <p class="sub">연간 실현손익을 넣으면 낼 세금과 실수령액이 나옵니다.</p>
+
+        <div class="seg-row">
+          <span class="seg-label">시장</span>
+          <div class="segment" role="group" aria-label="시장 선택">
+            <button type="button" data-market="foreign" aria-pressed="true">해외 (미국 등)</button>
+            <button type="button" data-market="domestic" aria-pressed="false">국내 주식</button>
+          </div>
+        </div>
+
+        <div class="seg-row">
+          <span class="seg-label">입력 통화</span>
+          <div class="segment" role="group" aria-label="손익 입력 통화">
+            <button type="button" data-taxcur="krw" aria-pressed="true">원화</button>
+            <button type="button" data-taxcur="usd" aria-pressed="false">달러</button>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            <span class="field-label" id="tax-pnl-label">연간 실현손익 (원화)</span>
+            <span class="input-wrap"><input id="x-pnl" data-num inputmode="decimal" value="10000000" autocomplete="off"><span class="unit" id="x-pnl-unit">원</span></span>
+          </label>
+          <label class="field" id="wrap-fx" hidden>
+            <span class="field-label">원/달러 환율</span>
+            <span class="input-wrap"><input id="x-fx" data-num inputmode="decimal" value="1380" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">기본공제 <span class="hint">연 1회, 법령 변경 시 수정</span></span>
+            <span class="input-wrap"><input id="x-deduct" data-num inputmode="decimal" value="2500000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
+        <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:.84rem;color:var(--text-soft);cursor:pointer;">
+          <input type="checkbox" id="x-major" style="margin-top:3px;width:17px;height:17px;accent-color:var(--primary);">
+          <span>국내 <strong>대주주</strong>(또는 양도세 과세 대상)입니다 — 국내주식은 일반 개인이면 매매차익이 비과세입니다.</span>
+        </label>
+
+        <p class="note" id="tax-note">
+          <strong>과세표준</strong> = 연간 실현손익 − 기본공제 250만 원. 여기에 양도소득세 20%와 지방소득세 2%를 더해 <strong>총 22%</strong>가 적용됩니다. (과세표준 3억 원 초과분은 25% + 2.5%)
+        </p>
+      </div>
+
+      <div class="card card--result">
+        <h2>예상 세금</h2>
+        <p class="sub">다음 해 5월에 신고·납부할 금액입니다.</p>
+
+        <div class="big">
+          <span class="big-label">총 납부 세액</span>
+          <strong id="out3-total">—</strong>
+          <span class="chip" id="out3-eff">—</span>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><span class="k">연간 실현손익</span><span class="v" id="out3-pnl">—</span></div>
+          <div class="row"><span class="k">기본공제</span><span class="v" id="out3-deduct">—</span></div>
+          <div class="row"><span class="k">과세표준</span><span class="v" id="out3-taxable">—</span></div>
+          <div class="row"><span class="k">적용 세율</span><span class="v" id="out3-rate">—</span></div>
+          <div class="row"><span class="k">양도소득세</span><span class="v" id="out3-tax">—</span></div>
+          <div class="row"><span class="k">지방소득세 (10%)</span><span class="v" id="out3-local">—</span></div>
+          <div class="row row--hl"><span class="k">세후 실수령액</span><span class="v" id="out3-net">—</span></div>
+        </dl>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="copy-tax">결과 복사</button>
+          <button type="button" class="btn" id="reset-tax">초기화</button>
+        </div>
+        <p class="note warn">해외주식 손실은 <strong>같은 해 해외주식 이익과만 통산</strong>되며, 국내주식·근로소득과 통산되지 않고 다음 해로 이월되지 않습니다. 원화 환산은 매도일(결제일) 환율 기준이며 증권사가 원천징수·신고합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true">
+    <span>광고 영역</span>
+    <small>Google AdSense 광고가 표시됩니다</small>
+  </div>
+
+  <section class="card prose">
+    <h2>사용법</h2>
+    <ol>
+      <li><strong>물타기·불타기</strong> — 보유 수량과 평균단가를 넣고, 추가 매수할 단가와 수량(또는 금액)을 입력하면 새 평균단가가 바로 계산됩니다. 여러 차수로 나눠 살 계획이면 <em>＋ 매수 차수 추가</em>를 눌러 회차별로 넣어 보세요.</li>
+      <li><strong>목표가·본전</strong> — 목표 수익률(%) 또는 목표 매도가 중 편한 쪽으로 입력하면 예상 매도금액과 세전 수익금이 나옵니다. 수수료율을 넣으면 본전 매도가까지 정확해집니다.</li>
+      <li><strong>양도소득세</strong> — 그해 판 미국주식 이익에서 손실을 뺀 <em>연간 실현손익</em>을 넣으면 기본공제 250만 원을 뺀 세액과 세후 실수령액을 계산합니다.</li>
+    </ol>
+
+    <h3>계산 공식</h3>
+    <span class="formula">새 평균단가 = (기존 수량 × 기존 평단가 + 추가 수량 × 추가 단가) ÷ (기존 수량 + 추가 수량)</span>
+    <span class="formula">본전 매도가 = 평균단가 ÷ (1 − 수수료율)</span>
+    <span class="formula">양도세 = (연간 실현손익 − 250만 원) × 22%</span>
+    <p>입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 페이지를 닫으면 남지 않습니다.</p>
+  </section>
+
+  <div class="ad-slot ad-slot--inline" aria-hidden="true">
+    <span>광고 영역</span>
+    <small>Google AdSense 광고가 표시됩니다</small>
+  </div>
+
+  <section class="card prose">
+    <h2>자주 묻는 질문</h2>
+
+    <details>
+      <summary>물타기할 때 평균단가는 어떻게 낮아지나요?</summary>
+      <div class="body">
+        <p>평균단가는 <strong>총 매입금액 ÷ 총 보유수량</strong>입니다. 현재가보다 낮은 가격에 추가 매수하면 전체 평균이 내려가고, 높은 가격에 사면(불타기) 평균이 올라갑니다. 예를 들어 1만 원 100주를 갖고 8,000원에 100주를 더 사면 (100만 + 80만) ÷ 200 = <strong>9,000원</strong>이 됩니다.</p>
+        <p>평단가를 10% 낮추려면 원금의 10%가 아니라 그보다 훨씬 많은 금액이 필요합니다. 1번 탭의 <em>고급 · 목표 평단가까지 필요한 추가 매수</em>에서 필요한 수량을 먼저 확인해 보세요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>미국주식 양도소득세 22%는 어떻게 나온 숫자인가요?</summary>
+      <div class="body">
+        <p>해외주식 매매차익은 <strong>양도소득세 20%</strong>에 그 10%인 <strong>지방소득세 2%</strong>가 더해져 22%가 됩니다. 여기에 연 250만 원 기본공제가 적용되고, 과세표준이 3억 원을 넘는 부분은 25%(지방세 포함 27.5%)로 올라갑니다.</p>
+        <p>국내주식은 일반 개인(비대주주)이면 매매차익이 비과세이므로, 3번 탭에서 <strong>국내 주식</strong>을 고르면 세액이 0원으로 표시됩니다. 대주주라면 체크박스를 켜고 같은 방식으로 계산하세요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>손실이 난 해에도 신고해야 하나요?</summary>
+      <div class="body">
+        <p>해외주식은 이익이 250만 원을 넘지 않으면 낼 세금이 없지만, 손실만 있는 해에는 세금이 0원입니다. 다만 손실을 다음 해로 넘기는 이월공제는 해외주식에 없으므로, 해가 바뀌면 사라집니다. 같은 해 안에서 다른 해외주식 이익과 통산해 두는 것이 중요합니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>환율은 어느 시점 기준으로 넣어야 하나요?</summary>
+      <div class="body">
+        <p>양도차익은 <strong>매도일(또는 결제일)의 환율</strong>로 원화 환산합니다. 여러 번 나눠 팔았다면 매도 건별 환율이 각각 적용되므로, 3번 탭의 환율은 평균적인 참고값으로 쓰시고 정확한 신고는 증권사 <em>해외주식 양도소득 내역</em>을 기준으로 하세요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>이 계산기 결과를 그대로 세금 신고에 써도 되나요?</summary>
+      <div class="body">
+        <p>아니요. 수수료·환율·상장폐지·배당·증권사 원천징수 방식에 따라 실제 금액이 달라질 수 있습니다. 이 계산기는 계획을 세우기 위한 참고용이며, 최종 신고는 홈택스나 세무 전문가의 확인을 받으세요.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>면책 안내</strong> — 참고용 계산기이며 실제 세금·수수료는 증권사 및 세무 기준에 따릅니다. 본 페이지의 계산 결과는 투자 권유가 아니며, 투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.
+    </p>
+    <div class="meta">
+      <span>© 2026 주식 계산기 · 물타기 · 목표가 · 양도소득세</span>
+      <span><a href="./privacy.html">개인정보처리방침</a> · <a href="#calc">맨 위로</a></span>
+      <span>입력값은 브라우저에서만 계산됩니다</span>
+    </div>
+  </div>
+</footer>
+
+<template id="lot-tpl">
+  <div class="lot" data-lot>
+    <span class="lot-title" data-lot-title>1차</span>
+    <label class="field">
+      <span class="field-label">매수 단가</span>
+      <span class="input-wrap"><input data-lot-price data-num inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit" data-cur-unit>원</span></span>
+    </label>
+    <label class="field">
+      <span class="field-label" data-lot-qty-label>매수 수량</span>
+      <span class="input-wrap"><input data-lot-qty data-num inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit" data-lot-qty-unit>주</span></span>
+    </label>
+    <button type="button" class="lot-del" data-lot-del aria-label="이 차수 삭제" title="이 차수 삭제">✕</button>
+    <span class="lot-hint" data-lot-hint></span>
+  </div>
+</template>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 계산 로직 (UI와 분리) ================= */
+  /* CORE:START */
+  function safeDiv(a, b) {
+    if (!b || !isFinite(a) || !isFinite(b)) return NaN;
+    return a / b;
+  }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+
+  // 물타기/불타기: 기존 보유 + 회차별 추가 매수
+  function calcAverage(input) {
+    var baseShares = input.shares > 0 ? input.shares : 0;
+    var baseAvg = input.avg > 0 ? input.avg : 0;
+    var lots = (input.lots || []).filter(function (l) {
+      return l && l.price > 0 && l.qty > 0;
+    });
+    var shares = baseShares;
+    var cost = baseShares * baseAvg;
+    var added = 0;
+    var rounds = [];
+    for (var i = 0; i < lots.length; i++) {
+      var amt = lots[i].price * lots[i].qty;
+      added += amt;
+      shares += lots[i].qty;
+      cost += amt;
+      rounds.push({
+        price: lots[i].price,
+        qty: lots[i].qty,
+        amount: amt,
+        cumShares: shares,
+        cumCost: cost,
+        cumAvg: safeDiv(cost, shares)
+      });
+    }
+    var out = {
+      baseShares: baseShares,
+      baseAvg: baseAvg,
+      totalShares: shares,
+      totalCost: cost,
+      addedAmount: added,
+      newAvg: safeDiv(cost, shares),
+      rounds: rounds
+    };
+    if (input.current > 0) {
+      out.evalValue = shares * input.current;
+      out.pnl = out.evalValue - cost;
+      out.pnlPct = cost > 0 ? (out.pnl / cost) * 100 : NaN;
+      out.priceVsAvg = isNum(out.newAvg) && out.newAvg > 0 ? (input.current / out.newAvg - 1) * 100 : NaN;
+    }
+    return out;
+  }
+
+  // 목표 평단가까지 필요한 추가 매수 수량
+  function calcNeedForTargetAvg(shares, avg, targetAvg, buyPrice) {
+    var S = shares > 0 ? shares : 0;
+    var A = avg > 0 ? avg : 0;
+    if (!(targetAvg > 0) || !(buyPrice > 0) || !(A > 0) || !(S > 0)) {
+      return { possible: false, reason: "empty" };
+    }
+    if (Math.abs(targetAvg - buyPrice) < 1e-9) {
+      return { possible: false, reason: "same" };
+    }
+    var qty = (S * (A - targetAvg)) / (targetAvg - buyPrice);
+    if (!isFinite(qty) || qty <= 0) {
+      return { possible: false, reason: "negative" };
+    }
+    return { possible: true, qty: qty, amount: qty * buyPrice };
+  }
+
+  // 목표가 / 본전 계산
+  function calcTarget(input) {
+    var A = input.avg;
+    var Q = input.shares;
+    var feePct = input.feePct > 0 ? input.feePct : 0;
+    var f = feePct / 100;
+    var feeFactor = 1 - f;
+    if (!(A > 0) || !(Q > 0) || !(feeFactor > 0)) {
+      return { valid: false };
+    }
+    var price;
+    if (input.mode === "price") {
+      price = input.targetPrice;
+    } else {
+      price = (A * (1 + input.targetPct / 100)) / feeFactor;
+    }
+    if (!(price > 0) || !isFinite(price)) return { valid: false };
+
+    var gross = price * Q;
+    var fee = gross * f;
+    var net = gross - fee;
+    var cost = A * Q;
+    var profit = net - cost;
+    var profitGross = gross - cost;
+    var out = {
+      valid: true,
+      price: price,
+      gross: gross,
+      fee: fee,
+      net: net,
+      cost: cost,
+      profit: profit,
+      profitGross: profitGross,
+      pct: cost > 0 ? (profit / cost) * 100 : NaN,
+      pctGross: cost > 0 ? (profitGross / cost) * 100 : NaN,
+      breakeven: feeFactor > 0 ? A / feeFactor : NaN
+    };
+    if (input.current > 0) {
+      out.riseToTarget = (price / input.current - 1) * 100;
+    }
+    return out;
+  }
+
+  // 미국/국내 양도소득세
+  function calcTax(input) {
+    var pnl = isNum(input.pnl) ? input.pnl : 0;
+    var deduction = isNum(input.deduction) ? input.deduction : 2500000;
+    var exempt = input.market === "domestic" && !input.major;
+    if (exempt) {
+      return {
+        exempt: true, pnl: pnl, deduction: 0, taxable: 0,
+        baseRate: 0, ratePct: 0, tax: 0, local: 0, total: 0,
+        net: pnl, effRate: 0
+      };
+    }
+    var taxable = Math.max(0, pnl - deduction);
+    var high = taxable > 300000000;
+    var baseRate = high ? 0.25 : 0.20;
+    var tax = Math.floor(taxable * baseRate);
+    var local = Math.floor(tax * 0.10);
+    var total = tax + local;
+    return {
+      exempt: false,
+      pnl: pnl,
+      deduction: deduction,
+      taxable: taxable,
+      high: high,
+      baseRate: baseRate,
+      ratePct: baseRate * 100 * 1.1,
+      tax: tax,
+      local: local,
+      total: total,
+      net: pnl - total,
+      effRate: pnl > 0 ? (total / pnl) * 100 : 0
+    };
+  }
+  /* CORE:END */
+
+  /* ================= 숫자·표시 도우미 ================= */
+  var state = { currency: "krw", lotMode: "qty", targetMode: "pct", market: "foreign", taxCurrency: "krw" };
+
+  function $(id) { return document.getElementById(id); }
+
+  function parseNum(value) {
+    if (value === null || value === undefined) return NaN;
+    var s = String(value).replace(/,/g, "").replace(/\s/g, "").replace(/[^\d.\-]/g, "");
+    if (s === "" || s === "-" || s === "." || s === "-.") return NaN;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function numOf(id) {
+    var el = $(id);
+    if (!el) return NaN;
+    return parseNum(el.value);
+  }
+  function zero(id) {
+    var v = numOf(id);
+    return isNum(v) ? v : 0;
+  }
+
+  function fmtNum(v, minDec, maxDec) {
+    if (!isNum(v)) return "—";
+    return v.toLocaleString("ko-KR", { minimumFractionDigits: minDec, maximumFractionDigits: maxDec });
+  }
+  // 금액(통화) 표시
+  function money(v) {
+    if (!isNum(v)) return "—";
+    if (state.currency === "usd") return "$" + fmtNum(v, 2, 2);
+    return fmtNum(Math.round(v), 0, 0) + "원";
+  }
+  // 원화 고정 표시 (양도세 탭은 항상 원화 기준)
+  function won(v) {
+    if (!isNum(v)) return "—";
+    return fmtNum(Math.round(v), 0, 0) + "원";
+  }
+  // 부호 붙은 금액
+  function signedMoney(v) {
+    if (!isNum(v)) return "—";
+    if (v > 0) return "+" + money(v);
+    return money(v);
+  }
+  function signedWon(v) {
+    if (!isNum(v)) return "—";
+    if (v > 0) return "+" + won(v);
+    return won(v);
+  }
+  // 가격 표시 (소수점 허용)
+  function price(v) {
+    if (!isNum(v)) return "—";
+    if (state.currency === "usd") return "$" + fmtNum(v, 2, 2);
+    return fmtNum(v, 0, 2) + "원";
+  }
+  function pct(v, digits) {
+    if (!isNum(v)) return "—";
+    var d = digits === undefined ? 2 : digits;
+    return (v > 0 ? "+" : "") + fmtNum(v, d, d) + "%";
+  }
+  function setText(id, text) {
+    var el = $(id);
+    if (el) el.textContent = text;
+  }
+  function setSigned(id, v, text) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove("up", "down", "zero");
+    if (!isNum(v) || v === 0) el.classList.add("zero");
+    else if (v > 0) el.classList.add("up");
+    else el.classList.add("down");
+  }
+  function roundInput(v) {
+    if (!isNum(v)) return "";
+    return v.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
+  }
+
+  /* ================= 탭 ================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[role=tab]"));
+  function activateTab(name, focus) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-tab") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+      if (on && focus) t.focus();
+    });
+    ["avg", "target", "tax"].forEach(function (n) {
+      var p = $("panel-" + n);
+      if (p) p.classList.toggle("is-active", n === name);
+    });
+    if (history.replaceState) {
+      try { history.replaceState(null, "", name === "avg" ? location.pathname + location.search : "#" + name); } catch (e) {}
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { activateTab(t.getAttribute("data-tab"), false); });
+    t.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(t);
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+        activateTab(tabs[next].getAttribute("data-tab"), true);
+      }
+    });
+  });
+  (function initTabFromHash() {
+    var h = (location.hash || "").replace("#", "");
+    if (h === "target" || h === "tax" || h === "avg") activateTab(h, false);
+  })();
+
+  /* ================= 통화 / 모드 토글 ================= */
+  function applyCurrency() {
+    var label = state.currency === "usd" ? "$" : "원";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cur-unit]"), function (el) {
+      el.textContent = label;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cur]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-cur") === state.currency ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lot-qty-unit]"), function (el) {
+      el.textContent = state.lotMode === "amount" ? label : "주";
+    });
+    renderAll();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cur]"), function (b) {
+    b.addEventListener("click", function () {
+      state.currency = b.getAttribute("data-cur");
+      applyCurrency();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lotmode]"), function (b) {
+    b.addEventListener("click", function () {
+      var next = b.getAttribute("data-lotmode");
+      if (next !== state.lotMode) convertLotValues(state.lotMode, next);
+      state.lotMode = next;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lotmode]"), function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      var isAmt = state.lotMode === "amount";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lot-qty-label]"), function (el) {
+        el.textContent = isAmt ? "투자 금액" : "매수 수량";
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lot-qty-unit]"), function (el) {
+        el.textContent = isAmt ? (state.currency === "usd" ? "$" : "원") : "주";
+      });
+      renderAll();
+    });
+  });
+
+  // 입력 방식(수량 ↔ 금액)을 바꿔도 같은 매수를 가리키도록 값을 환산한다.
+  function convertLotValues(from, to) {
+    if (from === to) return;
+    lotNodes().forEach(function (row) {
+      var p = parseNum(row.querySelector("[data-lot-price]").value);
+      var qtyEl = row.querySelector("[data-lot-qty]");
+      var v = parseNum(qtyEl.value);
+      if (!(p > 0) || !(v > 0)) return;
+      var converted = from === "qty" ? p * v : v / p;
+      if (!isFinite(converted)) return;
+      qtyEl.value = roundInput(Math.round(converted * 100) / 100);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tmode]"), function (b) {
+    b.addEventListener("click", function () {
+      state.targetMode = b.getAttribute("data-tmode");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-tmode]"), function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      $("wrap-t-pct").hidden = state.targetMode !== "pct";
+      $("wrap-t-price").hidden = state.targetMode !== "price";
+      renderTarget();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-market]"), function (b) {
+    b.addEventListener("click", function () {
+      state.market = b.getAttribute("data-market");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-market]"), function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      $("x-major").closest("label").style.display = state.market === "domestic" ? "flex" : "none";
+      if (state.market !== "domestic") $("x-major").checked = false;
+      renderTax();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-taxcur]"), function (b) {
+    b.addEventListener("click", function () {
+      state.taxCurrency = b.getAttribute("data-taxcur");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-taxcur]"), function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      var isUsd = state.taxCurrency === "usd";
+      $("wrap-fx").hidden = !isUsd;
+      $("x-pnl-unit").textContent = isUsd ? "$" : "원";
+      $("tax-pnl-label").textContent = isUsd ? "연간 실현손익 (달러, USD)" : "연간 실현손익 (원화)";
+      renderTax();
+    });
+  });
+
+  /* ================= 회차(매수 차수) 관리 ================= */
+  var lotsEl = $("lots");
+  function lotNodes() {
+    return Array.prototype.slice.call(lotsEl.querySelectorAll("[data-lot]"));
+  }
+  function addLot() {
+    var nodes = lotNodes();
+    if (nodes.length >= 10) return;
+    var frag = document.getElementById("lot-tpl").content.cloneNode(true);
+    lotsEl.appendChild(frag);
+    renumberLots();
+    renderAll();
+  }
+  function renumberLots() {
+    lotNodes().forEach(function (row, i) {
+      var t = row.querySelector("[data-lot-title]");
+      if (t) t.textContent = (i + 1) + "차";
+      var del = row.querySelector("[data-lot-del]");
+      if (del) del.setAttribute("aria-label", (i + 1) + "차 삭제");
+    });
+  }
+  $("add-lot").addEventListener("click", addLot);
+  lotsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-lot-del]") : null;
+    if (!btn) return;
+    var row = btn.closest("[data-lot]");
+    if (!row) return;
+    if (lotNodes().length <= 1) {
+      row.querySelector("[data-lot-price]").value = "";
+      row.querySelector("[data-lot-qty]").value = "";
+    } else {
+      row.remove();
+    }
+    renumberLots();
+    renderAll();
+  });
+
+  function readLots() {
+    return lotNodes().map(function (row) {
+      var priceEl = row.querySelector("[data-lot-price]");
+      var qtyEl = row.querySelector("[data-lot-qty]");
+      var p = parseNum(priceEl.value);
+      var raw = parseNum(qtyEl.value);
+      var qty = NaN;
+      if (isNum(p) && isNum(raw)) {
+        qty = state.lotMode === "amount" ? raw / p : raw;
+      }
+      return { row: row, price: isNum(p) ? p : 0, qty: isNum(qty) ? qty : 0, raw: raw, hasInput: priceEl.value !== "" || qtyEl.value !== "" };
+    });
+  }
+
+  /* ================= 1번 탭 렌더 ================= */
+  function renderAvg() {
+    var lots = readLots();
+    var res = calcAverage({
+      shares: zero("in-shares"),
+      avg: zero("in-avg"),
+      current: zero("in-current"),
+      lots: lots.map(function (l) { return { price: l.price, qty: l.qty }; })
+    });
+
+    // 회차 힌트
+    lots.forEach(function (l, i) {
+      var hint = l.row.querySelector("[data-lot-hint]");
+      if (!hint) return;
+      if (!(l.price > 0) || !(l.qty > 0)) { hint.textContent = ""; return; }
+      if (state.lotMode === "amount") {
+        hint.textContent = "≈ " + fmtNum(l.qty, 0, 4) + "주 매수 · 매입금액 " + money(l.price * l.qty);
+      } else {
+        hint.textContent = "매입금액 " + money(l.price * l.qty);
+      }
+    });
+
+    setText("out-avg", isNum(res.newAvg) ? price(res.newAvg) : "—");
+
+    // 평단가 변화
+    var deltaEl = $("out-avg-delta");
+    if (isNum(res.newAvg) && res.baseAvg > 0 && res.totalShares > 0) {
+      var diff = res.newAvg - res.baseAvg;
+      var diffPct = (diff / res.baseAvg) * 100;
+      deltaEl.textContent = (diff > 0 ? "▲ " : diff < 0 ? "▼ " : "± ") + price(Math.abs(diff)) +
+        " (" + (diff > 0 ? "+" : "") + fmtNum(diffPct, 2, 2) + "% · " + (diff > 0 ? "불타기" : diff < 0 ? "물타기" : "변동 없음") + ")";
+      deltaEl.className = "chip " + (diff > 0 ? "up" : diff < 0 ? "down" : "zero");
+    } else {
+      deltaEl.textContent = "기존 평단가 없음";
+      deltaEl.className = "chip";
+    }
+
+    setText("out-shares", res.totalShares > 0 ? fmtNum(res.totalShares, 0, 4) + "주" : "—");
+    setText("out-cost", res.totalCost > 0 ? money(res.totalCost) : "—");
+    setText("out-added", res.addedAmount > 0 ? money(res.addedAmount) : "—");
+    setText("out-eval", isNum(res.evalValue) ? money(res.evalValue) : "현재가 입력 시 표시");
+
+    if (isNum(res.pnl)) {
+      setSigned("out-pnl", res.pnl, signedMoney(res.pnl));
+      setSigned("out-pnlpct", res.pnlPct, pct(res.pnlPct));
+      setSigned("out-gap", res.priceVsAvg, pct(res.priceVsAvg));
+    } else {
+      setText("out-pnl", "—");
+      setText("out-pnlpct", "—");
+      setText("out-gap", "—");
+    }
+
+    // 회차 표
+    var tbody = $("out-rounds");
+    var rows = [];
+    if (res.baseShares > 0) {
+      rows.push("<tr><td>기존 보유</td><td>" + price(res.baseAvg) + "</td><td>" + fmtNum(res.baseShares, 0, 4) + "주</td><td>" + price(res.baseAvg) + "</td></tr>");
+    }
+    res.rounds.forEach(function (r, i) {
+      rows.push("<tr><td>" + (i + 1) + "차 매수</td><td>" + price(r.price) + "</td><td>" + fmtNum(r.qty, 0, 4) +
+        "주</td><td>" + price(r.cumAvg) + "</td></tr>");
+    });
+    if (res.totalShares > 0) {
+      rows.push('<tr class="is-total"><td>합계</td><td>—</td><td>' + fmtNum(res.totalShares, 0, 4) + "주</td><td>" +
+        price(res.newAvg) + "</td></tr>");
+    }
+    tbody.innerHTML = rows.length ? rows.join("") : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">값을 입력해 주세요</td></tr>';
+
+    renderNeedTarget(res);
+    return res;
+  }
+
+  function renderNeedTarget(res) {
+    var el = $("out-tavg");
+    var tAvg = numOf("in-tavg");
+    var tPrice = numOf("in-tprice");
+    if (!isNum(tAvg) || !isNum(tPrice)) {
+      el.textContent = "목표 평단가와 매수 단가를 입력하면 필요한 수량을 계산합니다.";
+      el.classList.remove("warn");
+      return;
+    }
+    var need = calcNeedForTargetAvg(res.totalShares || zero("in-shares"), isNum(res.newAvg) ? res.newAvg : zero("in-avg"), tAvg, tPrice);
+    if (need.possible) {
+      el.innerHTML = "현재 평단가 <strong>" + price(isNum(res.newAvg) ? res.newAvg : zero("in-avg")) + "</strong>에서 목표 평단가 <strong>" +
+        price(tAvg) + "</strong>까지 내리려면 <strong>" + price(tPrice) + "</strong>에 <strong>" +
+        fmtNum(need.qty, 0, 2) + "주</strong>를 추가 매수해야 합니다. (필요 금액 <strong>" + money(need.amount) + "</strong>)";
+      el.classList.remove("warn");
+    } else {
+      var msg = "계산할 수 없습니다. ";
+      if (need.reason === "same") msg += "목표 평단가와 매수 단가가 같으면 평단가가 바뀌지 않습니다.";
+      else if (need.reason === "negative") msg += "목표 평단가는 매수 단가보다 높고 현재 평단가보다 낮아야 합니다.";
+      else msg += "보유 수량과 평균단가를 먼저 입력해 주세요.";
+      el.textContent = msg;
+      el.classList.add("warn");
+    }
+  }
+
+  /* ================= 2번 탭 렌더 ================= */
+  function renderTarget() {
+    var res = calcTarget({
+      avg: zero("t-avg"),
+      shares: zero("t-shares"),
+      feePct: zero("t-fee"),
+      current: zero("t-current"),
+      mode: state.targetMode,
+      targetPct: zero("t-pct"),
+      targetPrice: zero("t-price")
+    });
+
+    if (!res.valid) {
+      setText("out2-price", "—");
+      setText("out2-return", "평균단가·수량을 입력하세요");
+      ["out2-gross", "out2-fee", "out2-net", "out2-cost", "out2-profit", "out2-rise", "out2-breakeven"].forEach(function (id) { setText(id, "—"); });
+      return;
+    }
+
+    setText("out2-price-label", state.targetMode === "price" ? "목표 매도가" : "목표 수익률 도달가");
+    setText("out2-price", price(res.price));
+    setText("out2-return", "수익률 " + pct(res.pct));
+    var retEl = $("out2-return");
+    retEl.className = "chip " + (res.pct > 0 ? "up" : res.pct < 0 ? "down" : "zero");
+    setText("out2-gross", money(res.gross));
+    setText("out2-fee", "−" + money(res.fee));
+    setText("out2-net", money(res.net));
+    setText("out2-cost", money(res.cost));
+    setSigned("out2-profit", res.profit, signedMoney(res.profit));
+    setSigned("out2-rise", isNum(res.riseToTarget) ? res.riseToTarget : NaN,
+      isNum(res.riseToTarget) ? pct(res.riseToTarget) : "현재가 입력 시 표시");
+    setText("out2-breakeven", price(res.breakeven));
+    return res;
+  }
+
+  /* ================= 3번 탭 렌더 ================= */
+  function renderTax() {
+    var pnlInput = zero("x-pnl");
+    var pnl = state.taxCurrency === "usd" ? (isNum(pnlInput) ? pnlInput * zero("x-fx") : NaN) : pnlInput;
+    var res = calcTax({
+      pnl: pnl,
+      deduction: zero("x-deduct"),
+      market: state.market,
+      major: $("x-major").checked
+    });
+
+    setText("out3-total", won(res.total));
+    setText("out3-eff", res.exempt ? "비과세" : (res.pnl > 0 ? "실효세율 " + fmtNum(res.effRate, 2, 2) + "%" : "낼 세금 없음"));
+    setSigned("out3-pnl", res.pnl, signedWon(res.pnl));
+    setText("out3-deduct", res.exempt ? "—" : won(res.deduction));
+    setText("out3-taxable", won(res.taxable));
+    setText("out3-rate", res.exempt ? "0% (비과세)" : (res.high ? "25% + 지방세 = 27.5%" : "20% + 지방세 = 22%"));
+    setText("out3-tax", won(res.tax));
+    setText("out3-local", won(res.local));
+    setSigned("out3-net", res.net, won(res.net));
+
+    var noteEl = $("tax-note");
+    if (res.exempt) {
+      noteEl.innerHTML = "<strong>국내주식 비과세</strong> — 일반 개인(비대주주)의 국내주식 매매차익은 양도소득세가 부과되지 않습니다. 대주주라면 위 체크박스를 켜 주세요.";
+      noteEl.classList.remove("warn");
+    } else if (res.pnl <= 0) {
+      noteEl.innerHTML = "<strong>손실 구간</strong> — 실현손익이 0원 이하이면 낼 세금이 없습니다. 해외주식 손실은 다음 해로 이월되지 않으니 같은 해 이익과 통산해 두세요.";
+      noteEl.classList.add("warn");
+    } else if (res.taxable === 0) {
+      noteEl.innerHTML = "<strong>기본공제 이내</strong> — 이익이 250만 원 이하라 과세표준이 0원입니다. 신고는 하되 낼 세금은 없습니다.";
+      noteEl.classList.remove("warn");
+    } else {
+      noteEl.innerHTML = "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 여기에 양도소득세 " +
+        (res.high ? "25%와 지방소득세 2.5%" : "20%와 지방소득세 2%") + "를 더해 <strong>" + (res.high ? "27.5%" : "22%") + "</strong>가 적용됩니다." +
+        (res.high ? " (과세표준 3억 원 초과분)" : "");
+      noteEl.classList.remove("warn");
+    }
+    return res;
+  }
+
+  /* ================= 전체 렌더 ================= */
+  function renderAll() {
+    renderAvg();
+    renderTarget();
+    renderTax();
+  }
+
+  /* ================= 입력 이벤트 ================= */
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "INPUT") return;
+    if (t.id === "x-major") { renderTax(); return; }
+    if (t.hasAttribute("data-num") || t.type === "checkbox") renderAll();
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "x-major") renderTax();
+  });
+  // 입력 후 포커스를 벗어나면 천 단위 콤마 정리
+  document.addEventListener("blur", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "INPUT" || !t.hasAttribute("data-num")) return;
+    if (t.value.trim() === "") return;
+    var v = parseNum(t.value);
+    if (isNum(v)) t.value = roundInput(v);
+  }, true);
+
+  /* ================= 버튼 ================= */
+  $("from-avg").addEventListener("click", function () {
+    var res = calcAverage({
+      shares: zero("in-shares"), avg: zero("in-avg"), current: zero("in-current"),
+      lots: readLots().map(function (l) { return { price: l.price, qty: l.qty }; })
+    });
+    if (isNum(res.newAvg)) {
+      $("t-avg").value = roundInput(res.newAvg);
+      $("t-shares").value = roundInput(res.totalShares);
+      if (zero("in-current") > 0) $("t-current").value = $("in-current").value;
+      renderTarget();
+      activateTab("target", false);
+      document.getElementById("tab-target").focus();
+    }
+  });
+
+  function copyText(text, btn) {
+    var done = function () {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = "복사됨 ✓";
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  $("copy-avg").addEventListener("click", function (e) {
+    var res = calcAverage({
+      shares: zero("in-shares"), avg: zero("in-avg"), current: zero("in-current"),
+      lots: readLots().map(function (l) { return { price: l.price, qty: l.qty }; })
+    });
+    var lines = [
+      "[물타기 계산 결과]",
+      "보유: " + fmtNum(res.baseShares, 0, 4) + "주 / 평단 " + price(res.baseAvg),
+      "추가 매수: " + res.rounds.length + "회 / " + money(res.addedAmount),
+      "▶ 새 평균단가: " + price(res.newAvg),
+      "총 보유: " + fmtNum(res.totalShares, 0, 4) + "주 / 총 투자금 " + money(res.totalCost)
+    ];
+    if (isNum(res.pnl)) {
+      lines.push("평가손익: " + signedMoney(res.pnl) + " (" + pct(res.pnlPct) + ")");
+    }
+    copyText(lines.join("\n"), e.currentTarget);
+  });
+
+  $("copy-target").addEventListener("click", function (e) {
+    var res = calcTarget({
+      avg: zero("t-avg"), shares: zero("t-shares"), feePct: zero("t-fee"),
+      current: zero("t-current"), mode: state.targetMode,
+      targetPct: zero("t-pct"), targetPrice: zero("t-price")
+    });
+    if (!res.valid) return;
+    var lines = [
+      "[목표가 계산 결과]",
+      "평단 " + price(zero("t-avg")) + " / " + fmtNum(zero("t-shares"), 0, 4) + "주",
+      "▶ 목표 매도가: " + price(res.price),
+      "총 매도금액: " + money(res.gross) + " (수수료 " + money(res.fee) + ")",
+      "세전 수익금: " + signedMoney(res.profit) + " (" + pct(res.pct) + ")",
+      "본전 매도가: " + price(res.breakeven)
+    ];
+    copyText(lines.join("\n"), e.currentTarget);
+  });
+
+  $("copy-tax").addEventListener("click", function (e) {
+    var pnlInput = zero("x-pnl");
+    var pnl = state.taxCurrency === "usd" ? pnlInput * zero("x-fx") : pnlInput;
+    var res = calcTax({ pnl: pnl, deduction: zero("x-deduct"), market: state.market, major: $("x-major").checked });
+    var lines = [
+      "[양도소득세 계산 결과]",
+      "연간 실현손익: " + signedWon(res.pnl),
+      "과세표준: " + won(res.taxable) + " (기본공제 " + won(res.deduction) + ")",
+      "▶ 총 납부세액: " + won(res.total),
+      "세후 실수령액: " + won(res.net)
+    ];
+    if (res.exempt) lines.splice(2, 2, "국내주식: 일반 개인 비과세 → 세액 0원");
+    copyText(lines.join("\n"), e.currentTarget);
+  });
+
+  function seedLot(row, lotPrice, qty) {
+    row.querySelector("[data-lot-price]").value = String(lotPrice);
+    // 금액 입력 모드에서는 수량이 아니라 금액으로 넣는다.
+    row.querySelector("[data-lot-qty]").value = state.lotMode === "amount" ? String(lotPrice * qty) : String(qty);
+  }
+
+  function resetAvg() {
+    $("in-shares").value = "100";
+    $("in-avg").value = "10000";
+    $("in-current").value = "9500";
+    $("in-tavg").value = "";
+    $("in-tprice").value = "";
+    lotsEl.innerHTML = "";
+    addLot();
+    seedLot(lotNodes()[0], 8000, 100);
+    renderAll();
+  }
+  $("reset-avg").addEventListener("click", resetAvg);
+
+  $("reset-target").addEventListener("click", function () {
+    $("t-avg").value = "10000";
+    $("t-shares").value = "100";
+    $("t-pct").value = "10";
+    $("t-price").value = "11000";
+    $("t-fee").value = "0.25";
+    $("t-current").value = "";
+    renderTarget();
+  });
+
+  $("reset-tax").addEventListener("click", function () {
+    $("x-pnl").value = "10000000";
+    $("x-fx").value = "1380";
+    $("x-deduct").value = "2500000";
+    $("x-major").checked = false;
+    renderTax();
+  });
+
+  /* ================= 시작 ================= */
+  addLot();
+  seedLot(lotNodes()[0], 8000, 100);
+  if (state.market === "foreign") {
+    var majorLabel = $("x-major").closest("label");
+    if (majorLabel) majorLabel.style.display = "none";
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
