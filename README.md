@@ -1,6 +1,6 @@
 # 📈 한·미 주식 계산기 (웹도구 1호)
 
-**배포 주소: <https://yunhaer.github.io/stock-calc/>** (GitHub Pages, `main` 브랜치 루트)
+**배포 주소: <https://yunhaer.com/stock-calc/>** (GitHub Pages, `main` 브랜치 루트)
 
 물타기·불타기 평균단가, 목표 수익률·본전가, 미국주식 양도소득세(22%)를 한 화면에서 계산하는 **순수 정적 웹사이트**입니다.
 서버·빌드·데이터베이스가 필요 없어서 파일을 그대로 올리면 바로 서비스됩니다.
@@ -45,7 +45,7 @@ python3 -m http.server 8000
 ### 도메인 연결 (선택, 연 1~2만 원)
 - `.com`은 Cloudflare Registrar·가비아·Namecheap 등에서 연 1.5만 원 내외, `.kr`은 후이즈·가비아에서 등록합니다.
 - Cloudflare Pages를 쓴다면 **Custom domains**에서 도메인만 추가하면 DNS·HTTPS 인증서가 자동 설정됩니다.
-- 도메인을 따로 연결하면 아래 3곳을 새 주소로 바꿔 주세요. (현재는 GitHub Pages 주소 `https://yunhaer.github.io/stock-calc/`로 설정되어 있습니다.)
+- 도메인을 따로 연결하면 아래 3곳을 새 주소로 바꿔 주세요. (현재는 GitHub Pages 주소 `https://yunhaer.com/stock-calc/`로 설정되어 있습니다.)
   - `index.html`의 `<!-- 배포 후 실제 주소로 바꿔 주세요 -->` 주석 아래 `og:url`
   - `index.html`의 `<link rel="canonical" href="./">` → `https://내도메인.com/`
   - `privacy.html`의 canonical
