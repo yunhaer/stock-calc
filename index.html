@@ -451,6 +451,54 @@
   :focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
   @media print{ .tabs,.ad-slot,.btn{ display:none !important; } .panel{ display:block !important; } }
 </style>
+<style id="common-disclaimer-css">
+  /* ── 공통 면책·공식 출처 (2026-12-18) ── */
+  .tool-disclaimer{
+    box-sizing:border-box;
+    max-width:100%;
+    margin:18px 0 0;
+    padding:15px 18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    color:var(--text);
+    font-size:.86rem;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+    word-break:keep-all;
+  }
+  .tool-disclaimer h2{
+    display:block;
+    margin:0 0 6px;
+    padding:0;
+    border:0;
+    font-size:.98rem;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:var(--text);
+  }
+  .tool-disclaimer p{
+    margin:0 0 6px;
+    font-size:.86rem;
+    line-height:1.7;
+    color:var(--muted);
+  }
+  .tool-disclaimer p:last-child{ margin-bottom:0; }
+  .tool-disclaimer strong{ color:var(--text); font-weight:700; }
+  .tool-disclaimer .tool-disclaimer-main{ color:var(--text); }
+  .tool-disclaimer a{
+    color:var(--primary);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  @media (max-width:480px){
+    .tool-disclaimer{ padding:13px 13px; font-size:.81rem; }
+    .tool-disclaimer h2{ font-size:.93rem; }
+    .tool-disclaimer p{ font-size:.81rem; }
+  }
+</style>
 </head>
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
@@ -743,6 +791,14 @@
         <p class="note warn">해외주식 손실은 <strong>같은 해 해외주식 이익과만 통산</strong>되며, 국내주식·근로소득과 통산되지 않고 다음 해로 이월되지 않습니다. 원화 환산은 매도일(결제일) 환율 기준이며 증권사가 원천징수·신고합니다.</p>
       </div>
     </div>
+  </section>
+
+  <!-- common-disclaimer 2026-12-18: 비전문가 제작·참고용 면책 + 공식 출처 -->
+  <section class="tool-disclaimer" id="tool-disclaimer" aria-label="면책 안내 및 공식 출처">
+    <h2>면책 안내 · 공식 출처</h2>
+    <p class="tool-disclaimer-main"><strong>비전문가가 제작한 단순 모의 계산(참고)용 도구이며, 법적·세무·투자 효력이 없습니다.</strong> 최종 신고·투자·계약·법적 판단 전에 반드시 공식 기관 또는 전문가에게 다시 확인하세요.</p>
+    <p class="tool-disclaimer-src"><strong>공식 출처</strong> — <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">국세청 홈택스</a>(해외주식 양도소득세 신고·납부) · <a href="https://www.law.go.kr/" target="_blank" rel="noopener">법제처 국가법령정보센터</a>(소득세법 제103조·제104조)</p>
+    <p class="tool-disclaimer-note">수수료·환율·증권사 정산 방식에 따라 실제 금액이 달라질 수 있습니다.</p>
   </section>
 
   <section class="card prose">
