@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!-- adsense-enrich-2026-12-18 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -40,7 +40,11 @@
       "operatingSystem": "All",
       "inLanguage": "ko",
       "description": "물타기·불타기 평균단가 계산, 목표 수익률과 본전 매도가 계산, 미국주식 양도소득세(22%) 계산을 한 화면에서 제공하는 무료 주식 계산기.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
       "featureList": [
         "물타기·불타기 평균단가 계산",
         "회차별 추가 매수 시뮬레이션",
@@ -54,34 +58,66 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "물타기 평균단가는 어떻게 계산하나요?",
+          "name": "물타기할 때 평균단가는 어떻게 낮아지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "새 평균단가 = (기존 보유수량 × 기존 평균단가 + 추가 매수수량 × 추가 매수단가) ÷ (기존 보유수량 + 추가 매수수량)입니다. 즉 총 매입금액을 총 보유수량으로 나눈 값이며, 여러 번 추가 매수했다면 모든 매입금액과 수량을 합산해 같은 방식으로 계산합니다."
+            "text": "평균단가는 총 매입금액 ÷ 총 보유수량입니다. 현재가보다 낮은 가격에 추가 매수하면 전체 평균이 내려가고, 높은 가격에 사면(불타기) 평균이 올라갑니다. 예를 들어 1만 원 100주를 갖고 8,000원에 100주를 더 사면 (100만 + 80만) ÷ 200 = 9,000원이 됩니다. 평단가를 10% 낮추려면 원금의 10%가 아니라 그보다 훨씬 많은 금액이 필요합니다. 1번 탭의 고급 · 목표 평단가까지 필요한 추가 매수에서 필요한 수량을 먼저 확인해 보세요."
           }
         },
         {
           "@type": "Question",
-          "name": "미국주식 양도소득세 22%는 무엇인가요?",
+          "name": "미국주식 양도소득세 22%는 어떻게 나온 숫자인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "해외주식 매매차익은 연간 실현손익에서 기본공제 250만 원을 뺀 금액에 양도소득세 20%와 그 10%인 지방소득세 2%를 합쳐 22%를 적용합니다. 과세표준이 3억 원을 넘는 초과분에는 25%가 적용되어 지방소득세를 포함 27.5%가 됩니다."
+            "text": "해외주식 매매차익은 양도소득세 20%에 그 10%인 지방소득세 2%가 더해져 22%가 됩니다. 여기에 연 250만 원 기본공제가 적용되고, 과세표준이 3억 원을 넘는 부분은 25%(지방세 포함 27.5%)로 올라갑니다. 국내주식은 일반 개인(비대주주)이면 매매차익이 비과세이므로, 3번 탭에서 국내 주식을 고르면 세액이 0원으로 표시됩니다. 대주주라면 체크박스를 켜고 같은 방식으로 계산하세요."
           }
         },
         {
           "@type": "Question",
-          "name": "해외주식 손실은 다른 소득과 통산되거나 이월되나요?",
+          "name": "손실이 난 해에도 신고해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "해외주식의 손실은 같은 해의 해외주식 이익과만 통산할 수 있고, 국내주식 매매차익이나 근로소득 등과는 통산되지 않습니다. 또한 손실을 다음 해로 넘기는 이월공제도 인정되지 않으므로, 결손이 발생한 해에는 세금이 0원이 됩니다."
+            "text": "해외주식은 이익이 250만 원을 넘지 않으면 낼 세금이 없지만, 손실만 있는 해에는 세금이 0원입니다. 다만 손실을 다음 해로 넘기는 이월공제는 해외주식에 없으므로, 해가 바뀌면 사라집니다. 같은 해 안에서 다른 해외주식 이익과 통산해 두는 것이 중요합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "본전 매도가는 어떻게 계산하나요?",
+          "name": "환율은 어느 시점 기준으로 넣어야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "수수료와 세금을 무시하면 본전가는 평균단가와 같습니다. 매도 수수료율이 f%라면 본전 매도가 = 평균단가 ÷ (1 − f/100)로 계산합니다. 예를 들어 평균단가 1만 원, 수수료율 0.25%라면 본전 매도가는 약 10,025원입니다."
+            "text": "양도차익은 매도일(또는 결제일)의 환율로 원화 환산합니다. 여러 번 나눠 팔았다면 매도 건별 환율이 각각 적용되므로, 3번 탭의 환율은 평균적인 참고값으로 쓰시고 정확한 신고는 증권사 해외주식 양도소득 내역을 기준으로 하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산기 결과를 그대로 세금 신고에 써도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 수수료·환율·상장폐지·배당·증권사 원천징수 방식에 따라 실제 금액이 달라질 수 있습니다. 이 계산기는 계획을 세우기 위한 참고용이며, 최종 신고는 홈택스나 세무 전문가의 확인을 받으세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물타기는 무조건 좋은가요? 추가 매수 전에 확인할 것은?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평단가가 내려가면 본전까지 필요한 상승률은 낮아지지만, 총 투자금과 해당 종목의 비중이 커지고 손실 절대 금액도 늘어납니다. 실적 악화나 구조적인 문제로 주가가 빠진 경우라면 물타기가 손실을 키울 수 있으므로, 1번 탭의 '고급 · 목표 평단가까지 필요한 추가 매수'로 필요한 금액을 먼저 확인하고 감당 가능한 범위에서 나눠 사는 것이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "미국주식 양도소득세는 언제 어떻게 신고·납부하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해외주식 매매차익은 다음 해 5월 1일부터 5월 31일 사이에 홈택스에서 신고·납부합니다(예: 2026년에 판 이익은 2027년 5월). 대부분의 증권사가 해외주식 양도소득세를 대신 신고·납부하므로 증권사의 해외주식 양도소득 내역을 확인하고, 직접 신고할 때는 연간 실현손익에서 기본공제 250만 원을 뺀 과세표준으로 계산하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배당소득도 양도소득세와 합산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 배당소득은 양도소득세와 따로 과세됩니다. 배당은 국내에서 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수되고, 해외 배당은 현지에서 세금이 먼저 떼일 수 있습니다. 금융소득이 연 2,000만 원을 넘으면 다른 소득과 합산해 종합과세되며, 이 계산기의 양도소득세 탭은 매매차익만 다룹니다."
           }
         }
       ]
@@ -438,11 +474,6 @@
     </ul>
   </section>
 
-  <div class="ad-slot" aria-hidden="true">
-    <span>광고 영역</span>
-    <small>Google AdSense 광고가 표시됩니다</small>
-  </div>
-
   <div class="tabs" role="tablist" aria-label="계산기 종류">
     <button role="tab" id="tab-avg" aria-controls="panel-avg" aria-selected="true" data-tab="avg">
       물타기 · 불타기<small>평균단가 계산</small>
@@ -714,11 +745,6 @@
     </div>
   </section>
 
-  <div class="ad-slot" aria-hidden="true">
-    <span>광고 영역</span>
-    <small>Google AdSense 광고가 표시됩니다</small>
-  </div>
-
   <section class="card prose">
     <h2>사용법</h2>
     <ol>
@@ -734,10 +760,50 @@
     <p>입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 페이지를 닫으면 남지 않습니다.</p>
   </section>
 
-  <div class="ad-slot ad-slot--inline" aria-hidden="true">
-    <span>광고 영역</span>
-    <small>Google AdSense 광고가 표시됩니다</small>
-  </div>
+  <section class="card prose">
+    <h2>실전 활용 가이드 — 세 가지 계산을 숫자로 따라가기</h2>
+
+    <h3>1. 물타기 · 불타기 — 새 평균단가는 이렇게 바뀝니다</h3>
+    <p>평균단가는 <strong>총 매입금액 ÷ 총 보유수량</strong>입니다. 추가로 산 금액과 수량을 기존 금액·수량에 더한 뒤 나누면 끝입니다.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>물타기 예시 — 기존 보유 10,000원 × 100주</caption>
+        <thead>
+          <tr><th scope="col">추가 매수</th><th scope="col">총 투자금</th><th scope="col">총 수량</th><th scope="col">새 평균단가</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8,000원 × 100주</td><td>180만 원</td><td>200주</td><td><strong>9,000원</strong></td></tr>
+          <tr><td>7,000원 × 50주</td><td>135만 원</td><td>150주</td><td><strong>9,000원</strong></td></tr>
+          <tr><td>5,000원 × 100주</td><td>150만 원</td><td>200주</td><td><strong>7,500원</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>목표 평단가가 정해져 있다면 필요한 수량을 역산할 수 있습니다. 기존 10,000원 × 100주를 <strong>목표 평단가 9,000원</strong>까지 낮추려면 7,000원에 <strong>50주</strong>(35만 원어치)를 더 사면 됩니다. <span class="formula">필요 수량 = 기존 수량 × (기존 평단가 − 목표 평단가) ÷ (목표 평단가 − 추가 매수 단가)</span> 1번 탭의 <em>고급 · 목표 평단가까지 필요한 추가 매수</em>에 이 공식이 그대로 들어 있습니다.</p>
+
+    <h3>2. 본전 매도가와 목표 수익률 — 수수료까지 넣으면 정확해집니다</h3>
+    <p>평단가 10,000원, 매도 수수료율 0.25%라면 수수료를 빼고 본전이 되는 가격은 10,000원이 아니라 <strong>약 10,025원</strong>(10,000 ÷ 0.9975)입니다. 목표 수익률 10%라면 10,000 × 1.10 ÷ 0.9975 = <strong>약 11,028원</strong>이 됩니다. 국내주식은 거래세와 수수료를 합쳐 0.03~0.2%, 미국주식은 증권사 수수료와 SEC·거래소 비용을 합쳐 0.25% 내외가 보통이므로, 증권사 수수료표를 보고 한 번만 입력해 두면 매번 같은 기준으로 계산할 수 있습니다.</p>
+    <p>수수료율은 <strong>매도금액 기준</strong>으로 차감됩니다. 매수할 때 낸 수수료는 평균단가에 반영해 입력하세요.</p>
+
+    <h3>3. 미국주식 양도소득세 — 연간 실현손익으로 계산합니다</h3>
+    <p>예를 들어 그해 미국주식에서 <strong>1,250만 원</strong>의 이익을 냈다면, 기본공제 250만 원을 뺀 과세표준 1,000만 원에 22%가 적용되어 <strong>세금 220만 원</strong>(양도소득세 200만 원 + 지방소득세 20만 원), 세후 실수령액은 <strong>1,030만 원</strong>입니다. 이익이 250만 원 이하라면 과세표준이 0원이 되어 낼 세금이 없습니다.</p>
+    <ul>
+      <li><strong>과세 대상</strong> — 해외주식(미국 포함)의 연간 매매차익입니다. 1년에 여러 번 사고팔아도 1년치를 하나로 합산해 신고합니다.</li>
+      <li><strong>기본공제</strong> — 연 250만 원을 1년에 한 번, 해외주식 전체 수익에 대해 한 번만 뺍니다.</li>
+      <li><strong>세율</strong> — 양도소득세 20% + 지방소득세 2% = <strong>22%</strong>. 과세표준 3억 원을 넘는 부분은 25%(지방세 포함 27.5%)입니다.</li>
+      <li><strong>손익통산</strong> — 손실은 <strong>같은 해의 해외주식 이익과만</strong> 통산됩니다. 국내주식·근로소득과 합치지 못하고 다음 해로 이월되지 않습니다.</li>
+      <li><strong>신고·납부</strong> — 다음 해 <strong>5월 1일~31일</strong>(예: 2026년에 판 이익은 2027년 5월)에 홈택스에서 신고하거나 증권사의 대행·원천징수로 처리됩니다.</li>
+      <li><strong>환율</strong> — 원화 환산은 <strong>매도일(결제일) 환율</strong> 기준입니다. 3번 탭의 원/달러 환율은 평균적인 참고값으로 쓰세요.</li>
+      <li><strong>배당소득</strong> — 양도소득과 별개입니다. 배당은 국내에서 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수되고, 해외 배당은 현지에서 세금이 먼저 떼일 수 있습니다. 금융소득이 연 2,000만 원을 넘으면 종합과세로 합산됩니다.</li>
+      <li><strong>국내주식</strong> — 일반 개인(비대주주)은 매매차익이 비과세입니다. 대주주에 해당하면 3번 탭에서 국내주식 대주주를 체크하고 같은 방식으로 계산하세요.</li>
+    </ul>
+
+    <h3>4. 이런 경우에는 주의하세요</h3>
+    <ul>
+      <li><strong>손실 이월 불가</strong> — 해가 바뀌면 해외주식 손실은 사라집니다. 연말 전에 실현손익을 점검해 같은 해 안에서 통산해 두는 편이 유리합니다.</li>
+      <li><strong>물타기 뒤 총 투자금</strong> — 평단가는 낮아지지만 총 투자금과 손실 절대액은 커집니다. 추가 매수 전에 1번 탭의 총 투자금과 평가손익을 꼭 확인하세요.</li>
+      <li><strong>수수료·환율·증권사 방식</strong> — 실제 세액은 환율과 증권사 원천징수 방식에 따라 달라질 수 있습니다. 이 계산기는 계획용이며, 최종 신고는 홈택스나 세무 전문가로 확인하세요.</li>
+    </ul>
+  </section>
 
   <section class="card prose">
     <h2>자주 묻는 질문</h2>
@@ -778,6 +844,27 @@
         <p>아니요. 수수료·환율·상장폐지·배당·증권사 원천징수 방식에 따라 실제 금액이 달라질 수 있습니다. 이 계산기는 계획을 세우기 위한 참고용이며, 최종 신고는 홈택스나 세무 전문가의 확인을 받으세요.</p>
       </div>
     </details>
+
+    <details>
+      <summary>물타기는 무조건 좋은가요? 추가 매수 전에 확인할 것은?</summary>
+      <div class="body">
+        <p>평단가가 내려가면 본전까지 필요한 상승률은 낮아지지만, 총 투자금과 해당 종목의 비중이 커지고 손실 절대 금액도 늘어납니다. 실적 악화나 구조적인 문제로 주가가 빠진 경우라면 물타기가 손실을 키울 수 있으므로, 1번 탭의 '고급 · 목표 평단가까지 필요한 추가 매수'로 필요한 금액을 먼저 확인하고 감당 가능한 범위에서 나눠 사는 것이 안전합니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>미국주식 양도소득세는 언제 어떻게 신고·납부하나요?</summary>
+      <div class="body">
+        <p>해외주식 매매차익은 다음 해 5월 1일부터 5월 31일 사이에 홈택스에서 신고·납부합니다(예: 2026년에 판 이익은 2027년 5월). 대부분의 증권사가 해외주식 양도소득세를 대신 신고·납부하므로 증권사의 해외주식 양도소득 내역을 확인하고, 직접 신고할 때는 연간 실현손익에서 기본공제 250만 원을 뺀 과세표준으로 계산하세요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>배당소득도 양도소득세와 합산되나요?</summary>
+      <div class="body">
+        <p>아닙니다. 배당소득은 양도소득세와 따로 과세됩니다. 배당은 국내에서 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수되고, 해외 배당은 현지에서 세금이 먼저 떼일 수 있습니다. 금융소득이 연 2,000만 원을 넘으면 다른 소득과 합산해 종합과세되며, 이 계산기의 양도소득세 탭은 매매차익만 다룹니다.</p>
+      </div>
+    </details>
   </section>
 </main>
 
@@ -788,7 +875,7 @@
     </p>
     <div class="meta">
       <span>© 2026 주식 계산기 · 물타기 · 목표가 · 양도소득세 · 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
-      <span><a href="./privacy.html">개인정보처리방침</a> · <a href="#calc">맨 위로</a> · <a href="https://yunhaer.com/dilution-sim/" rel="noopener">CB·유상증자 희석 시뮬레이터</a> · <a href="https://yunhaer.com/health-tax-break-even/" rel="noopener">건보료·종소세 손익분기 계산기</a> · <a href="https://yunhaer.com/kosdaq-risk-calc/" rel="noopener">코스닥 리스크 계산기</a> · <a href="https://yunhaer.com/legal-claims-kit/" rel="noopener">미수금·인지대·내용증명</a> · <a href="https://yunhaer.com/image-tools/" rel="noopener">이미지 용량 압축·리사이즈</a> · <a href="https://yunhaer.com/ai-upscaler/" rel="noopener">AI 화질 업스케일러</a> · <a href="https://yunhaer.com/pdf-tools/" rel="noopener">PDF 보안 도구</a> · <a href="https://yunhaer.com/thumb-maker/" rel="noopener">유튜브·블로그 썸네일 제작기</a> · <a href="https://yunhaer.com/qr-studio/" rel="noopener">커스텀 QR 코드 스튜디오</a> · <a href="https://yunhaer.com/" rel="noopener">전체 도구 모음</a></span>
+      <span><a href="./privacy.html">개인정보처리방침</a> · <a href="#calc">맨 위로</a> · <a href="https://yunhaer.com/dilution-sim/" rel="noopener">CB·유상증자 희석 시뮬레이터</a> · <a href="https://yunhaer.com/health-tax-break-even/" rel="noopener">건보료·종소세 손익분기 계산기</a> · <a href="https://yunhaer.com/kosdaq-risk-calc/" rel="noopener">코스닥 리스크 계산기</a> · <a href="https://yunhaer.com/legal-claims-kit/" rel="noopener">미수금·인지대·내용증명</a> · <a href="https://yunhaer.com/image-tools/" rel="noopener">이미지 용량 압축·리사이즈</a> · <a href="https://yunhaer.com/ai-upscaler/" rel="noopener">AI 화질 업스케일러</a> · <a href="https://yunhaer.com/pdf-tools/" rel="noopener">PDF 보안 도구</a> · <a href="https://yunhaer.com/thumb-maker/" rel="noopener">유튜브·블로그 썸네일 제작기</a> · <a href="https://yunhaer.com/qr-studio/" rel="noopener">커스텀 QR 코드 스튜디오</a>  · <a href="https://yunhaer.com/jeonse-safety-calc/" rel="noopener">전세·월세 전환율·깡통전세</a> · <a href="https://yunhaer.com/salary-severance-kit/" rel="noopener">연봉 실수령·퇴직금·실업급여</a> · <a href="https://yunhaer.com/dividend-etf-calc/" rel="noopener">월배당 ETF·배당 건보료</a> · · <a href="https://yunhaer.com/" rel="noopener">전체 도구 모음</a></span>
       <span>입력값은 브라우저에서만 계산됩니다</span>
     </div>
   </div>
