@@ -712,7 +712,7 @@
         </label>
 
         <p class="note" id="tax-note">
-          <strong>과세표준</strong> = 연간 실현손익 − 기본공제 250만 원. 여기에 양도소득세 20%와 지방소득세 2%를 더해 <strong>총 22%</strong>가 적용됩니다. (과세표준 3억 원 초과분은 25% + 2.5%)
+          <strong>과세표준</strong> = 연간 실현손익 − 기본공제 250만 원. 과세표준 3억 원까지는 양도소득세 20% + 지방소득세 2% = <strong>총 22%</strong>, 3억 원을 넘는 <strong>초과분에만</strong> 25% + 지방소득세 2.5% = <strong>27.5%</strong>가 적용되는 누진 구조입니다.
         </p>
       </div>
 
@@ -756,7 +756,7 @@
     <h3>계산 공식</h3>
     <span class="formula">새 평균단가 = (기존 수량 × 기존 평단가 + 추가 수량 × 추가 단가) ÷ (기존 수량 + 추가 수량)</span>
     <span class="formula">본전 매도가 = 평균단가 ÷ (1 − 수수료율)</span>
-    <span class="formula">양도세 = (연간 실현손익 − 250만 원) × 22%</span>
+    <span class="formula">양도세 = 3억 원까지 22%, 3억 원 초과분 27.5% (지방소득세 포함)</span>
     <p>입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 페이지를 닫으면 남지 않습니다.</p>
   </section>
 
@@ -1027,19 +1027,30 @@
       };
     }
     var taxable = Math.max(0, pnl - deduction);
-    var high = taxable > 300000000;
-    var baseRate = high ? 0.25 : 0.20;
-    var tax = Math.floor(taxable * baseRate);
+    // 누진세율: 3억 원까지 20%, 3억 원 초과분 25% (지방소득세는 산출세액의 10% 별도)
+    var bracket = 300000000;
+    var lowBase = Math.min(taxable, bracket);
+    var highBase = Math.max(0, taxable - bracket);
+    var taxLow = Math.floor(lowBase * 0.20);
+    var taxHigh = Math.floor(highBase * 0.25);
+    var tax = taxLow + taxHigh;
     var local = Math.floor(tax * 0.10);
     var total = tax + local;
+    var high = highBase > 0;
+    var baseRate = high ? 0.25 : 0.20;
     return {
       exempt: false,
       pnl: pnl,
       deduction: deduction,
       taxable: taxable,
+      bracket: bracket,
+      lowBase: lowBase,
+      highBase: highBase,
+      taxLow: taxLow,
+      taxHigh: taxHigh,
       high: high,
       baseRate: baseRate,
-      ratePct: baseRate * 100 * 1.1,
+      ratePct: taxable > 0 ? (tax / taxable) * 100 * 1.1 : 0,
       tax: tax,
       local: local,
       total: total,
@@ -1450,7 +1461,7 @@
     setSigned("out3-pnl", res.pnl, signedWon(res.pnl));
     setText("out3-deduct", res.exempt ? "—" : won(res.deduction));
     setText("out3-taxable", won(res.taxable));
-    setText("out3-rate", res.exempt ? "0% (비과세)" : (res.high ? "25% + 지방세 = 27.5%" : "20% + 지방세 = 22%"));
+    setText("out3-rate", res.exempt ? "0% (비과세)" : (res.high ? "3억까지 22% · 초과분 27.5%" : "20% + 지방세 = 22%"));
     setText("out3-tax", won(res.tax));
     setText("out3-local", won(res.local));
     setSigned("out3-net", res.net, won(res.net));
@@ -1466,9 +1477,10 @@
       noteEl.innerHTML = "<strong>기본공제 이내</strong> — 이익이 250만 원 이하라 과세표준이 0원입니다. 신고는 하되 낼 세금은 없습니다.";
       noteEl.classList.remove("warn");
     } else {
-      noteEl.innerHTML = "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 여기에 양도소득세 " +
-        (res.high ? "25%와 지방소득세 2.5%" : "20%와 지방소득세 2%") + "를 더해 <strong>" + (res.high ? "27.5%" : "22%") + "</strong>가 적용됩니다." +
-        (res.high ? " (과세표준 3억 원 초과분)" : "");
+      noteEl.innerHTML = res.high
+        ? "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 3억 원까지는 20% + 지방세 2% = <strong>22%</strong>, 초과분 " +
+          won(res.highBase) + "에는 25% + 지방세 2.5% = <strong>27.5%</strong>가 각각 적용됩니다(누진)."
+        : "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 여기에 양도소득세 20%와 지방소득세 2%를 더해 <strong>총 22%</strong>가 적용됩니다.";
       noteEl.classList.remove("warn");
     }
     return res;
