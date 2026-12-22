@@ -69,7 +69,7 @@
           "name": "미국주식 양도소득세 22%는 어떻게 나온 숫자인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "해외주식 매매차익은 양도소득세 20%에 그 10%인 지방소득세 2%가 더해져 22%가 됩니다. 여기에 연 250만 원 기본공제가 적용되고, 과세표준이 3억 원을 넘는 부분은 25%(지방세 포함 27.5%)로 올라갑니다. 국내주식은 일반 개인(비대주주)이면 매매차익이 비과세이므로, 3번 탭에서 국내 주식을 고르면 세액이 0원으로 표시됩니다. 대주주라면 체크박스를 켜고 같은 방식으로 계산하세요."
+            "text": "해외주식 매매차익은 양도소득세 20%에 그 10%인 지방소득세 2%가 더해져 22%가 됩니다. 여기에 연 250만 원 기본공제가 적용되며, 해외주식은 과세표준이 3억 원을 넘어도 같은 20% 단일세율(지방소득세 포함 22%)이 적용됩니다. 국내주식은 일반 개인(비대주주)이면 매매차익이 비과세이므로, 3번 탭에서 국내 주식을 고르면 세액이 0원으로 표시됩니다. 대주주라면 체크박스를 켜고 같은 방식으로 계산하세요. 국내주식(대주주 등 과세대상)은 과세표준 3억 원까지 20%(지방세 포함 22%), 3억 원 초과분은 25%(지방세 포함 27.5%)의 누진세율이 적용됩니다."
           }
         },
         {
@@ -279,6 +279,7 @@
   .fields--2{ grid-template-columns:1fr 1fr; }
   @media (max-width:520px){ .fields--2{ grid-template-columns:1fr; } }
   .field{ display:block; }
+  [hidden]{ display:none !important; }
   .field > .field-label{
     display:flex; align-items:center; gap:5px; margin-bottom:6px;
     font-size:.82rem; font-weight:700; color:var(--text-soft);
@@ -760,7 +761,7 @@
         </label>
 
         <p class="note" id="tax-note">
-          <strong>과세표준</strong> = 연간 실현손익 − 기본공제 250만 원. 과세표준 3억 원까지는 양도소득세 20% + 지방소득세 2% = <strong>총 22%</strong>, 3억 원을 넘는 <strong>초과분에만</strong> 25% + 지방소득세 2.5% = <strong>27.5%</strong>가 적용되는 누진 구조입니다.
+          <strong>과세표준</strong> = 연간 실현손익 − 기본공제 250만 원. 해외주식(미국 등)은 과세표준 전액에 양도소득세 20% + 지방소득세 2% = <strong>총 22% 단일세율</strong>이 적용됩니다. 국내주식(대주주 등 과세대상)은 과세표준 3억 원까지 22%, 3억 원 초과분은 25% + 지방소득세 2.5% = <strong>27.5%</strong>의 누진 구조입니다.
         </p>
       </div>
 
@@ -798,7 +799,7 @@
     <h2>면책 안내 · 공식 출처</h2>
     <p class="tool-disclaimer-main"><strong>비전문가가 제작한 단순 모의 계산(참고)용 도구이며, 법적·세무·투자 효력이 없습니다.</strong> 최종 신고·투자·계약·법적 판단 전에 반드시 공식 기관 또는 전문가에게 다시 확인하세요.</p>
     <p class="tool-disclaimer-src"><strong>공식 출처</strong> — <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">국세청 홈택스</a>(해외주식 양도소득세 신고·납부) · <a href="https://www.law.go.kr/" target="_blank" rel="noopener">법제처 국가법령정보센터</a>(소득세법 제103조·제104조)</p>
-    <p class="tool-disclaimer-note">수수료·환율·증권사 정산 방식에 따라 실제 금액이 달라질 수 있습니다.</p>
+    <p class="tool-disclaimer-note">기준일 2026-12-22 · 국세청 세율표(소득세법 제104조) 기준. 수수료·환율·증권사 정산 방식에 따라 실제 금액이 달라질 수 있습니다.</p>
   </section>
 
   <section class="card prose">
@@ -812,7 +813,8 @@
     <h3>계산 공식</h3>
     <span class="formula">새 평균단가 = (기존 수량 × 기존 평단가 + 추가 수량 × 추가 단가) ÷ (기존 수량 + 추가 수량)</span>
     <span class="formula">본전 매도가 = 평균단가 ÷ (1 − 수수료율)</span>
-    <span class="formula">양도세 = 3억 원까지 22%, 3억 원 초과분 27.5% (지방소득세 포함)</span>
+    <span class="formula">해외주식 양도세 = (연간 실현손익 − 250만 원) × 22% (지방소득세 포함)</span>
+    <span class="formula">국내주식(대주주 등) 양도세 = 3억 원까지 22%, 3억 원 초과분 27.5% (지방소득세 포함)</span>
     <p>입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 페이지를 닫으면 남지 않습니다.</p>
   </section>
 
@@ -845,7 +847,7 @@
     <ul>
       <li><strong>과세 대상</strong> — 해외주식(미국 포함)의 연간 매매차익입니다. 1년에 여러 번 사고팔아도 1년치를 하나로 합산해 신고합니다.</li>
       <li><strong>기본공제</strong> — 연 250만 원을 1년에 한 번, 해외주식 전체 수익에 대해 한 번만 뺍니다.</li>
-      <li><strong>세율</strong> — 양도소득세 20% + 지방소득세 2% = <strong>22%</strong>. 과세표준 3억 원을 넘는 부분은 25%(지방세 포함 27.5%)입니다.</li>
+      <li><strong>세율</strong> — 해외주식(미국 등)은 양도소득세 20% + 지방소득세 2% = <strong>22% 단일세율</strong>이라 과세표준이 3억 원을 넘어도 같은 22%가 적용됩니다. 국내주식 대주주 등 과세대상은 3억 원까지 22%, 3억 원 초과분은 25%(지방세 포함 27.5%)의 누진세율입니다.</li>
       <li><strong>손익통산</strong> — 손실은 <strong>같은 해의 해외주식 이익과만</strong> 통산됩니다. 국내주식·근로소득과 합치지 못하고 다음 해로 이월되지 않습니다.</li>
       <li><strong>신고·납부</strong> — 다음 해 <strong>5월 1일~31일</strong>(예: 2026년에 판 이익은 2027년 5월)에 홈택스에서 신고하거나 증권사의 대행·원천징수로 처리됩니다.</li>
       <li><strong>환율</strong> — 원화 환산은 <strong>매도일(결제일) 환율</strong> 기준입니다. 3번 탭의 원/달러 환율은 평균적인 참고값으로 쓰세요.</li>
@@ -875,7 +877,7 @@
     <details>
       <summary>미국주식 양도소득세 22%는 어떻게 나온 숫자인가요?</summary>
       <div class="body">
-        <p>해외주식 매매차익은 <strong>양도소득세 20%</strong>에 그 10%인 <strong>지방소득세 2%</strong>가 더해져 22%가 됩니다. 여기에 연 250만 원 기본공제가 적용되고, 과세표준이 3억 원을 넘는 부분은 25%(지방세 포함 27.5%)로 올라갑니다.</p>
+        <p>해외주식 매매차익은 <strong>양도소득세 20%</strong>에 그 10%인 <strong>지방소득세 2%</strong>가 더해져 22%가 됩니다. 여기에 연 250만 원 기본공제가 적용되며, 해외주식은 과세표준이 3억 원을 넘어도 같은 22% 단일세율이 적용됩니다. 국내주식 대주주 등 과세대상은 3억 원 초과분에 25%(지방세 포함 27.5%)의 누진세율이 적용됩니다.</p>
         <p>국내주식은 일반 개인(비대주주)이면 매매차익이 비과세이므로, 3번 탭에서 <strong>국내 주식</strong>을 고르면 세액이 0원으로 표시됩니다. 대주주라면 체크박스를 켜고 같은 방식으로 계산하세요.</p>
       </div>
     </details>
@@ -1083,10 +1085,12 @@
       };
     }
     var taxable = Math.max(0, pnl - deduction);
-    // 누진세율: 3억 원까지 20%, 3억 원 초과분 25% (지방소득세는 산출세액의 10% 별도)
+    // 해외주식(미국 등, 소득세법 제104조 제1항 제12호): 20% 단일세율 (지방소득세 포함 22%, 3억 원 초과도 동일)
+    // 국내주식 대주주 등 과세대상: 3억 원까지 20%, 3억 원 초과분 25% 누진 (지방소득세는 산출세액의 10% 별도)
+    var isForeign = input.market !== "domestic";
     var bracket = 300000000;
-    var lowBase = Math.min(taxable, bracket);
-    var highBase = Math.max(0, taxable - bracket);
+    var lowBase = isForeign ? taxable : Math.min(taxable, bracket);
+    var highBase = isForeign ? 0 : Math.max(0, taxable - bracket);
     var taxLow = Math.floor(lowBase * 0.20);
     var taxHigh = Math.floor(highBase * 0.25);
     var tax = taxLow + taxHigh;
@@ -1096,6 +1100,7 @@
     var baseRate = high ? 0.25 : 0.20;
     return {
       exempt: false,
+      isForeign: isForeign,
       pnl: pnl,
       deduction: deduction,
       taxable: taxable,
@@ -1517,7 +1522,12 @@
     setSigned("out3-pnl", res.pnl, signedWon(res.pnl));
     setText("out3-deduct", res.exempt ? "—" : won(res.deduction));
     setText("out3-taxable", won(res.taxable));
-    setText("out3-rate", res.exempt ? "0% (비과세)" : (res.high ? "3억까지 22% · 초과분 27.5%" : "20% + 지방세 = 22%"));
+    var rateText;
+    if (res.exempt) rateText = "0% (비과세)";
+    else if (res.isForeign) rateText = "20% 단일세율 + 지방세 = 22%";
+    else if (res.high) rateText = "3억까지 22% · 초과분 27.5%";
+    else rateText = "20% + 지방세 = 22%";
+    setText("out3-rate", rateText);
     setText("out3-tax", won(res.tax));
     setText("out3-local", won(res.local));
     setSigned("out3-net", res.net, won(res.net));
@@ -1532,11 +1542,14 @@
     } else if (res.taxable === 0) {
       noteEl.innerHTML = "<strong>기본공제 이내</strong> — 이익이 250만 원 이하라 과세표준이 0원입니다. 신고는 하되 낼 세금은 없습니다.";
       noteEl.classList.remove("warn");
+    } else if (res.isForeign) {
+      noteEl.innerHTML = "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 해외주식(미국 등)은 과세표준 전액에 양도소득세 20% + 지방소득세 2% = <strong>총 22% 단일세율</strong>이 적용됩니다.";
+      noteEl.classList.remove("warn");
     } else {
       noteEl.innerHTML = res.high
-        ? "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 3억 원까지는 20% + 지방세 2% = <strong>22%</strong>, 초과분 " +
+        ? "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 국내주식(대주주 등 과세대상)은 3억 원까지 20% + 지방세 2% = <strong>22%</strong>, 초과분 " +
           won(res.highBase) + "에는 25% + 지방세 2.5% = <strong>27.5%</strong>가 각각 적용됩니다(누진)."
-        : "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 여기에 양도소득세 20%와 지방소득세 2%를 더해 <strong>총 22%</strong>가 적용됩니다.";
+        : "<strong>과세표준</strong> = 연간 실현손익 − 기본공제 " + won(res.deduction) + ". 국내주식(대주주 등 과세대상)에 양도소득세 20%와 지방소득세 2%를 더해 <strong>총 22%</strong>가 적용됩니다.";
       noteEl.classList.remove("warn");
     }
     return res;
